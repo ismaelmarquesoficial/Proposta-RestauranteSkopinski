@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit de Identidade Visual — Skopinski</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+:root{
+  --laranja:#EE8A24;
+  --laranja-claro:#F5A94E;
+  --marrom:#331C15;
+  --madeira:#4A281B;
+  --creme:#F5EFE6;
+  --vermelho:#BE2A2A;
+  --carvao:#2A2320;
+  --escuro:#1E120E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--escuro);
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.014) 0 2px, transparent 2px 7px),
+    radial-gradient(120% 70% at 50% -10%, #3A1F16 0%, #1E120E 62%);
+  color:var(--creme);
+  font-family:'Inter',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:80px;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* ---------- topo ---------- */
+.top{
+  position:sticky;top:0;z-index:60;
+  background:rgba(30,18,14,.92);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(238,138,36,.22);
+}
+.top-in{max-width:1180px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top-mark{display:flex;align-items:center;gap:11px;min-width:0}
+.top-mark b{font-family:'Anton',sans-serif;font-weight:400;font-size:17px;letter-spacing:.03em;line-height:1}
+.top-mark small{display:block;font-family:'Oswald',sans-serif;font-size:8.5px;letter-spacing:.28em;color:var(--laranja);text-transform:uppercase;margin-top:3px}
+nav{display:flex;gap:6px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{
+  font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(245,239,230,.62);text-decoration:none;padding:7px 12px;border-radius:999px;white-space:nowrap;
+  border:1px solid transparent;transition:.18s;
+}
+nav a:hover,nav a:focus-visible{color:var(--creme);border-color:rgba(238,138,36,.4);background:rgba(238,138,36,.1)}
+
+/* ---------- hero ---------- */
+.hero{padding:66px 0 54px;text-align:center;position:relative}
+.hero .stampring{
+  width:290px;height:290px;margin:0 auto 30px;position:relative;display:grid;place-items:center;
+}
+.hero .stampring::before{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  border:1.5px dashed rgba(238,138,36,.34);
+  animation:spin 90s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.hero .stampring::before{animation:none}}
+.hero h1{
+  font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(38px,9vw,74px);
+  line-height:.92;letter-spacing:-.005em;text-transform:uppercase;
+}
+.hero h1 em{font-style:normal;color:var(--laranja);display:block}
+.hero .frase{font-family:'Caveat',cursive;font-size:clamp(23px,5vw,32px);color:var(--laranja-claro);margin-top:16px}
+.hero .sub{
+  font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;
+  color:rgba(245,239,230,.5);margin-top:22px;line-height:2
+}
+
+/* ---------- lista de itens ---------- */
+.itens{
+  margin:44px auto 0;max-width:760px;background:rgba(245,239,230,.045);
+  border:1px solid rgba(238,138,36,.24);border-radius:20px;padding:26px 24px 28px;
+}
+.itens h2{
+  font-family:'Oswald',sans-serif;font-weight:600;font-size:12px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--marrom);background:var(--laranja);display:inline-block;padding:7px 18px;border-radius:999px;margin-bottom:20px;
+}
+.itens ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:9px 26px;text-align:left}
+.itens li{
+  font-family:'Oswald',sans-serif;font-weight:500;font-size:15px;letter-spacing:.01em;
+  padding-left:20px;position:relative;color:rgba(245,239,230,.93)
+}
+.itens li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--laranja)}
+.itens li span{font-family:'Inter',sans-serif;font-size:12px;color:rgba(245,239,230,.5);display:block;font-weight:400;padding-top:1px}
+
+.baixartudo{
+  display:inline-flex;align-items:center;gap:10px;margin-top:30px;
+  font-family:'Oswald',sans-serif;font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase;
+  background:var(--laranja);color:var(--marrom);border:0;border-radius:999px;padding:15px 28px;cursor:pointer;transition:.18s;
+}
+.baixartudo:hover{background:var(--laranja-claro);transform:translateY(-1px)}
+.baixartudo:disabled{opacity:.55;cursor:progress;transform:none}
+#zipstatus{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--laranja-claro);margin-top:12px;min-height:16px}
+
+/* ---------- seções ---------- */
+section{padding:56px 0 6px;scroll-margin-top:70px}
+.sechead{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.secnum{
+  flex:none;width:44px;height:44px;border-radius:50%;border:1.5px dashed rgba(238,138,36,.55);
+  display:grid;place-items:center;font-family:'Anton',sans-serif;font-size:17px;color:var(--laranja)
+}
+.sechead h2{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(26px,5.6vw,40px);text-transform:uppercase;line-height:1}
+.sechead .kick{font-family:'Oswald',sans-serif;font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--laranja);margin-bottom:4px}
+.secdesc{color:rgba(245,239,230,.66);max-width:66ch;font-size:15px;line-height:1.65;margin:14px 0 26px;padding-left:60px}
+@media(max-width:640px){.secdesc{padding-left:0}}
+.hr{height:1px;background:linear-gradient(90deg,rgba(238,138,36,.5),rgba(238,138,36,0));margin-top:10px}
+
+/* ---------- grade de peças ---------- */
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:18px;align-items:start}
+.grade.larga{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+.peca{
+  background:rgba(245,239,230,.05);border:1px solid rgba(245,239,230,.1);border-radius:16px;
+  padding:16px;display:flex;flex-direction:column;gap:13px;transition:.2s;
+}
+.peca:hover{border-color:rgba(238,138,36,.4);background:rgba(245,239,230,.075)}
+.fit{overflow:hidden;border-radius:11px;display:flex;justify-content:center;align-items:flex-start}
+.palco{transform-origin:top left;flex:none}
+.bg-creme{background:var(--creme)}
+.bg-marrom{background:var(--marrom)}
+.bg-madeira{background:linear-gradient(150deg,#5A3320,#2C1710)}
+.bg-laranja{background:var(--laranja)}
+.bg-xadrez{
+  background-color:#8d8d8d;
+  background-image:
+    linear-gradient(45deg,#7a7a7a 25%,transparent 25%,transparent 75%,#7a7a7a 75%),
+    linear-gradient(45deg,#7a7a7a 25%,transparent 25%,transparent 75%,#7a7a7a 75%);
+  background-size:16px 16px;background-position:0 0,8px 8px;
+}
+.pad{display:grid;place-items:center}
+.info{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:auto}
+.info h3{font-family:'Oswald',sans-serif;font-weight:600;font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;line-height:1.25}
+.info p{font-family:'Inter',monospace;font-size:10.5px;color:rgba(245,239,230,.45);margin-top:4px;word-break:break-all}
+.dl{
+  flex:none;width:38px;height:38px;border-radius:50%;border:1px solid rgba(238,138,36,.5);background:rgba(238,138,36,.12);
+  color:var(--laranja);cursor:pointer;display:grid;place-items:center;transition:.18s
+}
+.dl:hover{background:var(--laranja);color:var(--marrom)}
+.dl svg{width:17px;height:17px}
+.dica{
+  font-size:12.5px;line-height:1.55;color:rgba(245,239,230,.55);
+  border-left:2px solid rgba(238,138,36,.45);padding:2px 0 2px 12px;margin-top:20px;max-width:70ch
+}
+
+/* ---------- SELO ---------- */
+.seal{position:relative;flex:none;width:var(--s);height:var(--s)}
+.seal .d-out{position:absolute;inset:0;border-radius:50%;background:var(--ringc,transparent)}
+.seal .d-in{position:absolute;inset:3%;border-radius:50%;background:var(--discc,transparent)}
+.seal .art{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.seal .nm{
+  position:absolute;left:0;right:0;top:51.3%;text-align:center;line-height:1;
+  font-family:'Anton',sans-serif;font-weight:400;font-size:calc(var(--s) * .15);letter-spacing:.012em;text-indent:.012em
+}
+.seal .sb{
+  position:absolute;left:0;right:0;top:70.1%;text-align:center;line-height:1;
+  font-family:'Oswald',sans-serif;font-weight:600;font-size:calc(var(--s) * .034);
+  letter-spacing:calc(var(--s) * .0092);text-indent:calc(var(--s) * .0092)
+}
+.seal.icone .nm,.seal.icone .sb{display:none}
+.seal.curto .sb{display:none}
+.seal.curto .nm{top:56%}
+
+/* ---------- lockup horizontal ---------- */
+.lock{display:flex;align-items:center;gap:calc(var(--u) * .42)}
+.lock .txt{line-height:1;white-space:nowrap}
+.lock .n1{font-family:'Anton',sans-serif;font-size:calc(var(--u) * .82);letter-spacing:.012em;display:block;text-transform:uppercase}
+.lock .n2{
+  font-family:'Oswald',sans-serif;font-weight:600;font-size:calc(var(--u) * .185);
+  letter-spacing:calc(var(--u) * .062);display:block;margin-top:calc(var(--u) * .13);text-transform:uppercase
+}
+
+/* ---------- paleta ---------- */
+.pal-row{display:flex;align-items:center;gap:13px;padding:9px 0;border-bottom:1px solid rgba(51,28,21,.13)}
+.pal-chip{width:46px;height:46px;border-radius:10px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.09)}
+.pal-t1{font-family:'Oswald',sans-serif;font-weight:600;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--marrom)}
+.pal-t2{font-family:'Inter',sans-serif;font-size:9.5px;color:rgba(51,28,21,.62);line-height:1.55;margin-top:2px}
+
+/* ---------- rodapé ---------- */
+footer{
+  margin-top:80px;padding:46px 0 10px;border-top:1px solid rgba(238,138,36,.2);text-align:center
+}
+footer .f1{font-family:'Caveat',cursive;font-size:29px;color:var(--laranja-claro)}
+footer .f2{
+  font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:.26em;text-transform:uppercase;
+  color:rgba(245,239,230,.45);line-height:2.1;margin-top:16px
+}
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(140%);
+  background:var(--laranja);color:var(--marrom);padding:13px 24px;border-radius:999px;
+  font-family:'Oswald',sans-serif;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;
+  z-index:200;transition:transform .3s cubic-bezier(.2,.8,.3,1);box-shadow:0 10px 30px rgba(0,0,0,.4)
+}
+.toast.on{transform:translateX(-50%) translateY(0)}
+:focus-visible{outline:2px solid var(--laranja);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="top-mark" id="topmark"></div>
+    <nav>
+      <a href="#marca">Marca</a>
+      <a href="#pb">Preto e branco</a>
+      <a href="#sistema">Sistema</a>
+      <a href="#aplicacoes">Aplicações</a>
+      <a href="#redes">Redes</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="stampring" id="herostamp"></div>
+    <h1>Identidade<em>Visual</em></h1>
+    <p class="frase">Senta que tem comida boa.</p>
+    <p class="sub">Skopinski · Restaurante e Lancheria<br>Encruzilhada do Sul · RS</p>
+
+    <div class="itens">
+      <h2>Itens do pacote</h2>
+      <ul>
+        <li>Logomarca <span>5 versões de aplicação</span></li>
+        <li>Submarca <span>selo curto e ícone-lacre</span></li>
+        <li>Preto e branco <span>4 variações para 1 cor</span></li>
+        <li>Paleta de cores <span>HEX · RGB · CMYK</span></li>
+        <li>Tipografia <span>hierarquia travada</span></li>
+        <li>6 marcas d'água <span>para foto de prato</span></li>
+        <li>Pattern <span>3 padrões de fundo</span></li>
+        <li>Cartão de visita <span>frente e verso, 9×5 cm</span></li>
+        <li>Timbrado <span>folha A4 · 300 dpi</span></li>
+        <li>Cartão digital <span>tela de links</span></li>
+        <li>5 capas de destaques <span>Instagram</span></li>
+        <li>Molduras <span>feed e stories</span></li>
+      </ul>
+      <button class="baixartudo" id="btnzip">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+        Baixar o kit completo
+      </button>
+      <div id="zipstatus"></div>
+    </div>
+  </div>
+
+  <!-- ============ 1 MARCA ============ -->
+  <section id="marca">
+    <div class="sechead">
+      <div class="secnum">1</div>
+      <div><div class="kick">O carimbo da casa</div><h2>Logomarca</h2></div>
+    </div>
+    <div class="hr"></div>
+    <p class="secdesc">O selo já é o melhor ativo da Skopinski e continua o mesmo — o que muda é ter uma versão certa para cada lugar. Fundo escuro, fundo claro, fundo laranja, foto e uma assinatura deitada para quando o espaço for baixo e largo. Fundo de foto ou de cor forte: use a versão de contorno creme.</p>
+    <div class="grade" id="g-marca"></div>
+    <p class="dica"><b>Área de proteção:</b> deixe em volta do selo um espaço vazio do tamanho da letra S do nome. Nada encosta — nem texto, nem borda, nem foto. Tamanho mínimo: 15 mm no impresso, 60 px na tela. Abaixo disso, use a submarca.</p>
+  </section>
+
+  <!-- ============ 2 SUBMARCA ============ -->
+  <section id="submarca">
+    <div class="sechead">
+      <div class="secnum">2</div>
+      <div><div class="kick">Quando o selo não cabe</div><h2>Submarca</h2></div>
+    </div>
+    <div class="hr"></div>
+    <p class="secdesc">Duas reduções do mesmo selo, para quando o espaço é pequeno demais e o descritivo vira borrão: o <b>selo curto</b> (só o nome) e o <b>ícone-lacre</b> (só o garfo e a colher). O lacre é o que vai no adesivo da marmita, no lacre da sacola e no favicon.</p>
+    <div class="grade" id="g-submarca"></div>
+  </section>
+
+  <!-- ============ 3 PRETO E BRANCO ============ -->
+  <section id="pb">
+    <div class="sechead">
+      <div class="secnum">3</div>
+      <div><div class="kick">Impressão em uma cor</div><h2>Preto e branco</h2></div>
+    </div>
+    <div class="hr"></div>
+    <p class="secdesc">Para carimbo de borracha, nota fiscal, jornal, camiseta de uma cor só e qualquer gráfica que cobre por cor. São quatro: sólido e contorno, cada um em positivo e negativo.</p>
+    <div class="grade" id="g-pb"></div>
+  </section>
+
+  <!-- ============ 4 SISTEMA ============ -->
+  <section id="sistema">
+    <div class="sechead">
+      <div class="secnum">4</div>
+      <div><div class="kick">O que não muda nunca</div><h2>Cor, tipo e pattern</h2></div>
+    </div>
+    <div class="hr"></div>
+    <p class="secdesc">A paleta e as fontes são as mesmas do manual — aqui viram arte pronta para mandar na gráfica ou abrir do lado enquanto se monta um post. O pattern é o fundo da casa: usar atrás de texto, em embalagem, sacola e fundo de story, sempre baixinho, nunca competindo com a comida.</p>
+    <div class="grade larga" id="g-sistema"></div>
+  </section>
+
+  <!-- ============ 5 MARCAS D'ÁGUA ============ -->
+  <section id="aguas">
+    <div class="sechead">
+      <div class="secnum">5</div>
+      <div><div class="kick">Assinar a foto do prato</div><h2>Marcas d'água</h2></div>
+    </div>
+    <div class="hr"></div>
+    <p class="secdesc">Seis cores para dar conta de qualquer foto: laranja é a padrão, creme e branco para foto escura, marrom e preto para foto clara, vermelho só em peça de promoção. Todas em PNG com fundo transparente.</p>
+    <div class="grade" id="g-agua"></div>
+    <p class="dica"><b>Como aplicar:</b> canto inferior direito, tamanho de mais ou menos 1/6 da largura da foto, opacidade entre 45% e 65%. Se a marca d'água estiver disputando com a comida, ela está grande ou opaca demais — a comida é a heroína, a marca só assina.</p>
+  </section>
+
+  <!-- ============ 6 APLICAÇÕES ============ -->
+  <section id="aplicacoes">
+    <div class="sechead">
+      <div class="secnum">6</div>
+      <div><div class="kick">O que se pega na mão</div><h2>Aplicações</h2></div>
+    </div>
+    <div class="hr"></div>
+    <p class="secdesc">Cartão de visita nos 9×5 cm padrão, timbrado A4 em 300 dpi e o cartão digital para mandar no WhatsApp de quem pede o endereço. Todos já com o endereço certo: Rua General Papa Rio, 690.</p>
+    <div class="grade larga" id="g-aplic"></div>
+    <p class="dica"><b>Para a gráfica:</b> os arquivos saem em 300 dpi. Peça 3 mm de sangria em volta e avise que o fundo marrom é <b>#331C15</b> — se a gráfica converter sozinha, o marrom sai apagado.</p>
+  </section>
+
+  <!-- ============ 7 REDES ============ -->
+  <section id="redes">
+    <div class="sechead">
+      <div class="secnum">7</div>
+      <div><div class="kick">Instagram</div><h2>Destaques e molduras</h2></div>
+    </div>
+    <div class="hr"></div>
+    <p class="secdesc">Cinco capas de destaque no padrão que o perfil já usa — ícone de linha laranja no círculo marrom — e duas molduras para colocar por cima da foto: uma de feed (4:5) e uma de story. As molduras têm o miolo transparente: é só jogar a foto por baixo.</p>
+    <div class="grade larga" id="g-redes"></div>
+    <p class="dica"><b>Nomes dos destaques no Instagram:</b> Almoço · Marmitas · Lanches · Delivery · A Casa. Escreva assim mesmo, com inicial maiúscula e sem emoji — o ícone já faz o trabalho.</p>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div id="footstamp" style="display:flex;justify-content:center;margin-bottom:22px"></div>
+    <p class="f1">Senta que tem comida boa.</p>
+    <p class="f2">
+      Rua General Papa Rio, 690 · Centro · Encruzilhada do Sul/RS<br>
+      WhatsApp (51) 99702-2651 · @restaurante_skopinski<br>
+      Kit de identidade visual · a partir do Manual de Marca
+    </p>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Baixado</div>
+
+<script>
+/* ================= construtores ================= */
+const A = {laranja:'#EE8A24', marrom:'#331C15', madeira:'#4A281B', creme:'#F5EFE6',
+           vermelho:'#BE2A2A', carvao:'#2A2320', branco:'#FFFFFF', preto:'#141010'};
+
+function artSVG(ink, outline, mode){
+  const t = mode==='icone' ? 'translate(200,214) scale(1.5)' : 'translate(200,132)';
+  return `<svg class="art" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+    ${outline?`<circle cx="200" cy="200" r="195" fill="none" stroke="${ink}" stroke-width="7"/>`:''}
+    <circle cx="200" cy="200" r="170" fill="none" stroke="${ink}" stroke-width="2.5" stroke-dasharray="1.5 7" stroke-linecap="round"/>
+    <circle cx="200" cy="200" r="160" fill="none" stroke="${ink}" stroke-width="1" opacity=".35"/>
+    <g transform="${t}" fill="${ink}">
+      <g transform="rotate(-20)"><ellipse cx="0" cy="-40" rx="14" ry="19"/><rect x="-4.5" y="-24" width="9" height="66" rx="4.5"/></g>
+      <g transform="rotate(20)"><rect x="-12" y="-58" width="4.5" height="24" rx="2.2"/><rect x="-4" y="-61" width="4.5" height="27" rx="2.2"/><rect x="4" y="-58" width="4.5" height="24" rx="2.2"/><path d="M -13 -36 Q 0 -28 9 -36 L 7 -20 Q 0 -15 -6 -20 Z"/><rect x="-2.5" y="-22" width="8" height="64" rx="4"/></g>
+    </g>
+  </svg>`;
+}
+
+/* v = {disc, ring, ink, nome, desc, outline} ; mode: '' | 'curto' | 'icone' */
+function selo(v, size, mode=''){
+  const st = `--s:${size}px;` +
+    (v.disc?`--discc:${v.disc};`:'') +
+    (v.ring?`--ringc:${v.ring};`:'');
+  return `<div class="seal ${mode}" style="${st}">
+    <div class="d-out"></div><div class="d-in"></div>
+    ${artSVG(v.ink, !!v.outline, mode)}
+    <div class="nm" style="color:${v.nome}">SKOPINSKI</div>
+    <div class="sb" style="color:${v.desc}">RESTAURANTE E LANCHERIA</div>
+  </div>`;
+}
+
+/* assinatura horizontal */
+function lockup(v, u, cn, cd){
+  const _n = cn || v.nome, _d = cd || v.desc;
+  return `<div class="lock" style="--u:${u}px">
+    ${selo({disc:v.disc,ring:v.ring,ink:v.ink,nome:v.nome,desc:v.desc,outline:v.outline}, u*1.15, 'icone')}
+    <div class="txt">
+      <span class="n1" style="color:${_n}">SKOPINSKI</span>
+      <span class="n2" style="color:${_d}">RESTAURANTE E LANCHERIA</span>
+    </div>
+  </div>`;
+}
+
+/* variantes */
+const V = {
+  principal:{disc:A.marrom, ring:A.madeira, ink:A.laranja, nome:A.creme, desc:A.laranja},
+  creme:    {disc:A.creme,  ring:'#E5DACB', ink:A.laranja, nome:A.marrom, desc:A.madeira},
+  laranja:  {disc:A.laranja,ring:'#D2761A', ink:A.marrom,  nome:A.marrom, desc:A.marrom},
+  contCreme:{outline:true, ink:A.creme,  nome:A.creme,  desc:A.creme},
+  contMarrom:{outline:true, ink:A.marrom, nome:A.marrom, desc:A.marrom},
+  pretoSolido:{disc:A.preto, ring:'#3a3232', ink:A.branco, nome:A.branco, desc:A.branco},
+  brancoSolido:{disc:A.branco, ring:'#e2e2e2', ink:A.preto, nome:A.preto, desc:A.preto},
+  contPreto:{outline:true, ink:A.preto, nome:A.preto, desc:A.preto},
+  contBranco:{outline:true, ink:A.branco, nome:A.branco, desc:A.branco},
+};
+function agua(cor){ return {outline:true, ink:cor, nome:cor, desc:cor}; }
+
+/* ================= montagem de cards ================= */
+let ID = 0;
+function card(opts){
+  const {html, w, h, bg, titulo, arquivo, alvo, transp} = opts;
+  const id = 'p'+(++ID);
+  return `<div class="peca">
+    <div class="fit" data-w="${w}" data-h="${h}">
+      <div class="palco pad ${bg}" id="${id}" data-file="${arquivo}" data-alvo="${alvo}" data-transp="${transp?1:0}"
+           style="width:${w}px;height:${h}px">${html}</div>
+    </div>
+    <div class="info">
+      <div><h3>${titulo}</h3><p>${arquivo}.png</p></div>
+      <button class="dl" data-for="${id}" aria-label="Baixar ${titulo}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+      </button>
+    </div>
+  </div>`;
+}
+
+/* ---- topo / hero / rodapé ---- */
+document.getElementById('topmark').innerHTML =
+  selo(V.principal, 34, 'icone') + `<div><b>SKOPINSKI</b><small>Kit de identidade</small></div>`;
+document.getElementById('herostamp').innerHTML = selo(V.principal, 232);
+document.getElementById('footstamp').innerHTML = selo(V.principal, 86, 'curto');
+
+/* ---- 1. LOGOMARCA ---- */
+document.getElementById('g-marca').innerHTML = [
+  card({html:selo(V.principal,236), w:300,h:300, bg:'bg-creme', titulo:'Principal · fundo claro', arquivo:'skopinski-logo-principal', alvo:2000, transp:false}),
+  card({html:selo(V.principal,236), w:300,h:300, bg:'bg-xadrez', titulo:'Principal · PNG transparente', arquivo:'skopinski-logo-principal-transparente', alvo:2000, transp:true}),
+  card({html:selo(V.creme,236),     w:300,h:300, bg:'bg-marrom', titulo:'Invertida · fundo escuro', arquivo:'skopinski-logo-creme', alvo:2000, transp:true}),
+  card({html:selo(V.laranja,236),   w:300,h:300, bg:'bg-creme',  titulo:'Laranja · bloco de cor', arquivo:'skopinski-logo-laranja', alvo:2000, transp:true}),
+  card({html:selo(V.contCreme,236), w:300,h:300, bg:'bg-madeira',titulo:'Contorno creme · sobre foto', arquivo:'skopinski-logo-contorno-creme', alvo:2000, transp:true}),
+  card({html:lockup(V.principal,62,A.marrom,'#C0641E'), w:420,h:150, bg:'bg-creme', titulo:'Assinatura horizontal · clara', arquivo:'skopinski-assinatura-horizontal', alvo:2400, transp:true}),
+  card({html:lockup(V.contCreme,62,A.creme,A.laranja), w:420,h:150, bg:'bg-marrom', titulo:'Assinatura horizontal · escura', arquivo:'skopinski-assinatura-horizontal-creme', alvo:2400, transp:true}),
+].join('');
+
+/* ---- 2. SUBMARCA ---- */
+document.getElementById('g-submarca').innerHTML = [
+  card({html:selo(V.principal,210,'curto'), w:270,h:270, bg:'bg-creme',  titulo:'Selo curto · colorido', arquivo:'skopinski-submarca-selo-curto', alvo:1600, transp:true}),
+  card({html:selo(V.creme,210,'curto'),     w:270,h:270, bg:'bg-marrom', titulo:'Selo curto · invertido', arquivo:'skopinski-submarca-selo-curto-creme', alvo:1600, transp:true}),
+  card({html:selo(V.principal,210,'icone'), w:270,h:270, bg:'bg-creme',  titulo:'Ícone-lacre · colorido', arquivo:'skopinski-submarca-lacre', alvo:1200, transp:true}),
+  card({html:selo(V.contCreme,210,'icone'), w:270,h:270, bg:'bg-madeira',titulo:'Ícone-lacre · contorno', arquivo:'skopinski-submarca-lacre-contorno', alvo:1200, transp:true}),
+].join('');
+
+/* ---- 3. PRETO E BRANCO ---- */
+document.getElementById('g-pb').innerHTML = [
+  card({html:selo(V.brancoSolido,215), w:270,h:270, bg:'bg-creme',  titulo:'Positivo sólido', arquivo:'skopinski-pb-positivo-solido', alvo:2000, transp:false}),
+  card({html:selo(V.pretoSolido,215),  w:270,h:270, bg:'bg-creme',  titulo:'Negativo sólido', arquivo:'skopinski-pb-negativo-solido', alvo:2000, transp:false}),
+  card({html:selo(V.contPreto,215),    w:270,h:270, bg:'bg-creme',  titulo:'Positivo contorno', arquivo:'skopinski-pb-positivo-contorno', alvo:2000, transp:true}),
+  card({html:selo(V.contBranco,215),   w:270,h:270, bg:'bg-marrom', titulo:'Negativo contorno', arquivo:'skopinski-pb-negativo-contorno', alvo:2000, transp:true}),
+].join('');
+
+/* ---- 4. SISTEMA: paleta, tipografia, patterns ---- */
+const CORES = [
+  ['Laranja Skopinski','#EE8A24','238 · 138 · 36','0 · 42 · 85 · 7','Cor-assinatura. Logo, títulos, marca d\'água.'],
+  ['Marrom Escuro','#331C15','51 · 28 · 21','0 · 45 · 59 · 80','O escuro da casa. Fundos e textos fortes.'],
+  ['Madeira','#4A281B','74 · 40 · 27','0 · 46 · 64 · 71','Anel do selo, degradês, textura de fundo.'],
+  ['Creme','#F5EFE6','245 · 239 · 230','0 · 2 · 6 · 4','Base clara. Cards de texto e respiro.'],
+  ['Vermelho Promo','#BE2A2A','190 · 42 · 42','0 · 78 · 78 · 25','Só promoção, delivery e aviso. 10%.'],
+  ['Carvão','#2A2320','42 · 35 · 32','0 · 17 · 24 · 84','Corpo de texto longo e legenda.'],
+];
+const paletaHTML = `
+<div style="width:360px;height:580px;background:#F5EFE6;padding:28px 24px;display:flex;flex-direction:column">
+  <div style="font-family:Oswald;font-size:8.5px;letter-spacing:.32em;text-transform:uppercase;color:#EE8A24">Skopinski · Sistema visual</div>
+  <div style="font-family:Anton;font-size:30px;color:#331C15;line-height:1;margin-top:5px;text-transform:uppercase">Paleta<br>de cores</div>
+  <div style="height:2px;background:#EE8A24;width:48px;margin:11px 0 6px"></div>
+  <div style="flex:1">
+    ${CORES.map(c=>`<div class="pal-row">
+      <div class="pal-chip" style="background:${c[1]}"></div>
+      <div style="min-width:0">
+        <div class="pal-t1">${c[0]}</div>
+        <div class="pal-t2">HEX ${c[1]} &nbsp;·&nbsp; RGB ${c[2]}<br>CMYK ${c[3]}</div>
+      </div>
+    </div>`).join('')}
+  </div>
+  <div style="font-family:Oswald;font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:rgba(51,28,21,.5);padding-top:10px">
+    Proporção 60 marrom+creme · 30 laranja · 10 vermelho
+  </div>
+</div>`;
+
+const tipoHTML = `
+<div style="width:360px;height:580px;background:#331C15;padding:28px 24px;display:flex;flex-direction:column;color:#F5EFE6">
+  <div style="font-family:Oswald;font-size:8.5px;letter-spacing:.32em;text-transform:uppercase;color:#EE8A24">Skopinski · Sistema visual</div>
+  <div style="font-family:Anton;font-size:31px;line-height:1;margin-top:5px;text-transform:uppercase">Tipografia</div>
+  <div style="height:2px;background:#EE8A24;width:48px;margin:11px 0 16px"></div>
+
+  <div style="border-bottom:1px solid rgba(245,239,230,.16);padding-bottom:19px;margin-bottom:19px">
+    <div style="font-family:Oswald;font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:#EE8A24">Display · Anton</div>
+    <div style="font-family:Anton;font-size:38px;line-height:.96;margin-top:5px;text-transform:uppercase">Hoje tem<br>churrasco</div>
+    <div style="font-family:Inter;font-size:9px;color:rgba(245,239,230,.55);margin-top:6px">Título e chamada. Caixa-alta, entrelinha curta.</div>
+  </div>
+
+  <div style="border-bottom:1px solid rgba(245,239,230,.16);padding-bottom:19px;margin-bottom:19px">
+    <div style="font-family:Oswald;font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:#EE8A24">Apoio · Oswald</div>
+    <div style="font-family:Oswald;font-weight:600;font-size:15px;letter-spacing:.14em;text-transform:uppercase;margin-top:5px">Almoço 11h15 às 13h30</div>
+    <div style="font-family:Inter;font-size:9px;color:rgba(245,239,230,.55);margin-top:6px">Etiqueta, horário, preço, chamada curta.</div>
+  </div>
+
+  <div style="border-bottom:1px solid rgba(245,239,230,.16);padding-bottom:19px;margin-bottom:19px">
+    <div style="font-family:Oswald;font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:#EE8A24">Texto · Inter</div>
+    <div style="font-family:Inter;font-size:12.5px;line-height:1.55;margin-top:6px">Buffet por quilo e livre, marmita de 1, 2 ou 3 carnes. Personalizada até 10h45.</div>
+  </div>
+
+  <div>
+    <div style="font-family:Oswald;font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:#EE8A24">Acento · Caveat</div>
+    <div style="font-family:Caveat;font-size:27px;color:#F5A94E;margin-top:2px">Senta que tem comida boa.</div>
+  </div>
+</div>`;
+
+let _pid=0;
+function patternTile(w,h,bg,ink,tipo){
+  const PID='pt'+(++_pid);
+  let defs='';
+  if(tipo==='talher'){
+    defs=`<pattern id="${PID}" width="70" height="70" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+      <g transform="translate(35,35) scale(.42)" fill="${ink}" opacity=".9">
+        <g transform="rotate(-20)"><ellipse cx="0" cy="-40" rx="14" ry="19"/><rect x="-4.5" y="-24" width="9" height="66" rx="4.5"/></g>
+        <g transform="rotate(20)"><rect x="-12" y="-58" width="4.5" height="24" rx="2.2"/><rect x="-4" y="-61" width="4.5" height="27" rx="2.2"/><rect x="4" y="-58" width="4.5" height="24" rx="2.2"/><path d="M -13 -36 Q 0 -28 9 -36 L 7 -20 Q 0 -15 -6 -20 Z"/><rect x="-2.5" y="-22" width="8" height="64" rx="4"/></g>
+      </g></pattern>`;
+  } else if(tipo==='selo'){
+    defs=`<pattern id="${PID}" width="86" height="86" patternUnits="userSpaceOnUse">
+      <circle cx="43" cy="43" r="27" fill="none" stroke="${ink}" stroke-width="1.4"/>
+      <circle cx="43" cy="43" r="21" fill="none" stroke="${ink}" stroke-width="1" stroke-dasharray="1 4" stroke-linecap="round"/>
+      <circle cx="43" cy="43" r="4.5" fill="${ink}"/>
+      <circle cx="0" cy="0" r="3" fill="${ink}"/><circle cx="86" cy="0" r="3" fill="${ink}"/>
+      <circle cx="0" cy="86" r="3" fill="${ink}"/><circle cx="86" cy="86" r="3" fill="${ink}"/>
+    </pattern>`;
+  } else {
+    defs=`<pattern id="${PID}" width="54" height="54" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <circle cx="13" cy="13" r="2.6" fill="${ink}"/>
+      <circle cx="40" cy="40" r="2.6" fill="${ink}"/>
+      <path d="M0 27 H54" stroke="${ink}" stroke-width="1" stroke-dasharray="1.5 8" stroke-linecap="round" opacity=".8"/>
+    </pattern>`;
+  }
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
+    <defs>${defs}</defs>
+    <rect width="${w}" height="${h}" fill="${bg}"/>
+    <rect width="${w}" height="${h}" fill="url(#${PID})"/>
+  </svg>`;
+}
+
+document.getElementById('g-sistema').innerHTML = [
+  card({html:paletaHTML, w:360,h:580, bg:'', titulo:'Paleta de cores', arquivo:'skopinski-paleta-de-cores', alvo:1080, transp:false}),
+  card({html:tipoHTML,   w:360,h:580, bg:'', titulo:'Tipografia', arquivo:'skopinski-tipografia', alvo:1080, transp:false}),
+  card({html:patternTile(320,320,A.marrom,'rgba(238,138,36,.22)','talher'), w:320,h:320, bg:'', titulo:'Pattern talheres · marrom', arquivo:'skopinski-pattern-talheres', alvo:1200, transp:false}),
+  card({html:patternTile(320,320,A.creme,'rgba(51,28,21,.16)','selo'),      w:320,h:320, bg:'', titulo:'Pattern selo · creme', arquivo:'skopinski-pattern-selo', alvo:1200, transp:false}),
+  card({html:patternTile(320,320,A.laranja,'rgba(51,28,21,.22)','carimbo'), w:320,h:320, bg:'', titulo:'Pattern carimbo · laranja', arquivo:'skopinski-pattern-carimbo', alvo:1200, transp:false}),
+].join('');
+
+/* ---- 5. MARCAS D'ÁGUA ---- */
+const AGUAS = [
+  ['Laranja · padrão', A.laranja, 'bg-madeira', 'laranja'],
+  ['Creme · foto escura', A.creme, 'bg-madeira', 'creme'],
+  ['Branco · foto escura', A.branco, 'bg-madeira', 'branco'],
+  ['Marrom · foto clara', A.marrom, 'bg-creme', 'marrom'],
+  ['Preto · foto clara', A.preto, 'bg-creme', 'preto'],
+  ['Vermelho · promoção', A.vermelho, 'bg-creme', 'vermelho'],
+];
+document.getElementById('g-agua').innerHTML = AGUAS.map(a=>
+  card({html:selo(agua(a[1]),200), w:250,h:250, bg:a[2], titulo:a[0], arquivo:'skopinski-marca-dagua-'+a[3], alvo:1400, transp:true})
+).join('');
+
+/* ---- 6. APLICAÇÕES ---- */
+const cartaoFrente = `
+<div style="width:380px;height:211px;background:#331C15;position:relative;display:grid;place-items:center;overflow:hidden">
+  <svg style="position:absolute;inset:0" width="380" height="211">
+    <defs><pattern id="cvf" width="52" height="52" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+      <g transform="translate(26,26) scale(.3)" fill="rgba(238,138,36,.13)">
+        <g transform="rotate(-20)"><ellipse cx="0" cy="-40" rx="14" ry="19"/><rect x="-4.5" y="-24" width="9" height="66" rx="4.5"/></g>
+        <g transform="rotate(20)"><rect x="-12" y="-58" width="4.5" height="24" rx="2.2"/><rect x="-4" y="-61" width="4.5" height="27" rx="2.2"/><rect x="4" y="-58" width="4.5" height="24" rx="2.2"/><rect x="-2.5" y="-22" width="8" height="64" rx="4"/></g>
+      </g></pattern></defs>
+    <rect width="380" height="211" fill="url(#cvf)"/>
+  </svg>
+  <div style="position:relative;display:flex;flex-direction:column;align-items:center">
+    ${selo(V.principal,120)}
+    <div style="font-family:Caveat;font-size:19px;color:#F5A94E;margin-top:10px">Senta que tem comida boa.</div>
+  </div>
+</div>`;
+
+const cartaoVerso = `
+<div style="width:380px;height:211px;background:#F5EFE6;padding:20px 22px;display:flex;flex-direction:column;position:relative">
+  <div style="position:absolute;left:0;top:0;bottom:0;width:6px;background:#EE8A24"></div>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+    <div>
+      <div style="font-family:Anton;font-size:24px;color:#331C15;line-height:1;text-transform:uppercase">Skopinski</div>
+      <div style="font-family:Oswald;font-weight:600;font-size:7.5px;letter-spacing:.28em;color:#C0641E;text-transform:uppercase;margin-top:4px">Restaurante e Lancheria</div>
+    </div>
+    ${selo(V.principal,50,'icone')}
+  </div>
+  <div style="height:1px;background:rgba(51,28,21,.16);margin:13px 0 11px"></div>
+  <div style="font-family:Inter;font-size:9.5px;line-height:1.75;color:#2A2320">
+    <b style="font-family:Oswald;font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:8px;color:#C0641E">Almoço</b> &nbsp;seg a sáb · 11h15 às 13h30<br>
+    <b style="font-family:Oswald;font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:8px;color:#C0641E">Noite</b> &nbsp;seg a sex · 19h15 às 22h30
+  </div>
+  <div style="margin-top:auto;font-family:Inter;font-size:9.5px;line-height:1.7;color:#2A2320">
+    Rua General Papa Rio, 690 · Centro<br>
+    Encruzilhada do Sul/RS
+  </div>
+  <div style="display:flex;gap:14px;margin-top:9px;font-family:Oswald;font-weight:600;font-size:9.5px;letter-spacing:.06em;color:#331C15">
+    <span>(51) 99702-2651</span><span style="color:#C0641E">@restaurante_skopinski</span>
+  </div>
+</div>`;
+
+const timbrado = `
+<div style="width:360px;height:509px;background:#F5EFE6;display:flex;flex-direction:column;position:relative">
+  <div style="padding:26px 30px 0;display:flex;align-items:center;justify-content:space-between">
+    ${lockup(V.principal,27,A.marrom,'#C0641E')}
+    <div style="text-align:right;font-family:Inter;font-size:7px;line-height:1.7;color:rgba(42,35,32,.7)">
+      Rua General Papa Rio, 690 · Centro<br>Encruzilhada do Sul/RS<br>(51) 99702-2651
+    </div>
+  </div>
+  <div style="height:2.5px;background:#EE8A24;margin:16px 30px 0"></div>
+  <div style="flex:1;padding:22px 30px;display:flex;flex-direction:column;gap:9px">
+    ${Array.from({length:17}).map((_,i)=>`<div style="height:1px;background:rgba(51,28,21,${i>13?.05:.09})"></div>`).join('')}
+  </div>
+  <div style="position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);opacity:.05">
+    ${selo(V.contMarrom,190)}
+  </div>
+  <div style="padding:0 30px 20px">
+    <div style="height:1px;background:rgba(51,28,21,.15);margin-bottom:9px"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div style="font-family:Caveat;font-size:15px;color:#C0641E">Senta que tem comida boa.</div>
+      <div style="font-family:Oswald;font-weight:500;font-size:7px;letter-spacing:.22em;text-transform:uppercase;color:rgba(42,35,32,.6)">@restaurante_skopinski</div>
+    </div>
+  </div>
+</div>`;
+
+function botao(txt, sub, ic){
+  return `<div style="background:rgba(245,239,230,.96);border-radius:14px;padding:11px 14px;display:flex;align-items:center;gap:11px">
+    <div style="width:30px;height:30px;border-radius:50%;background:#EE8A24;display:grid;place-items:center;flex:none">${ic}</div>
+    <div style="min-width:0">
+      <div style="font-family:Oswald;font-weight:600;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:#331C15;line-height:1.15">${txt}</div>
+      <div style="font-family:Inter;font-size:8.5px;color:rgba(42,35,32,.62);margin-top:2px">${sub}</div>
+    </div>
+  </div>`;
+}
+const icW = `<svg width="16" height="16" viewBox="0 0 24 24" fill="#331C15"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.4-3.9-4.5-4.1-.1-.2-1.1-1.4-1.1-2.7s.7-1.9 .9-2.2c.2-.3.5-.3.6-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.4-.3.3c-.1.1-.2.3-.1.5.1.2.6 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.2.2.1.4.1.5-.1l.7-.8c.2-.2.3-.2.5-.1l2 1c.2.1.4.2.4.3.1.2.1.7-.1 1.3z"/></svg>`;
+const icI = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#331C15" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.2" fill="#331C15" stroke="none"/></svg>`;
+const icM = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#331C15" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/></svg>`;
+const icP = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#331C15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>`;
+
+const cartaoDigital = `
+<div style="width:320px;height:569px;background:linear-gradient(170deg,#4A281B,#2C1710 62%);padding:28px 22px;display:flex;flex-direction:column;position:relative;overflow:hidden">
+  <svg style="position:absolute;inset:0;opacity:.5" width="320" height="569">
+    <defs><pattern id="cdp" width="60" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+      <g transform="translate(30,30) scale(.32)" fill="rgba(238,138,36,.1)">
+        <g transform="rotate(-20)"><ellipse cx="0" cy="-40" rx="14" ry="19"/><rect x="-4.5" y="-24" width="9" height="66" rx="4.5"/></g>
+        <g transform="rotate(20)"><rect x="-12" y="-58" width="4.5" height="24" rx="2.2"/><rect x="-4" y="-61" width="4.5" height="27" rx="2.2"/><rect x="4" y="-58" width="4.5" height="24" rx="2.2"/><rect x="-2.5" y="-22" width="8" height="64" rx="4"/></g>
+      </g></pattern></defs>
+    <rect width="320" height="569" fill="url(#cdp)"/>
+  </svg>
+  <div style="position:relative;display:flex;flex-direction:column;align-items:center;text-align:center">
+    ${selo(V.principal,124)}
+    <div style="font-family:Caveat;font-size:22px;color:#F5A94E;margin-top:13px">Senta que tem comida boa.</div>
+    <div style="font-family:Inter;font-size:10px;color:rgba(245,239,230,.7);margin-top:7px;line-height:1.6">
+      Comida caseira, feita na hora.<br>Encruzilhada do Sul/RS
+    </div>
+  </div>
+  <div style="position:relative;display:flex;flex-direction:column;gap:9px;margin-top:26px">
+    ${botao('Pedir no WhatsApp','(51) 99702-2651',icW)}
+    ${botao('Ver o Instagram','@restaurante_skopinski',icI)}
+    ${botao('Cardápio do dia','O que tem hoje na Skopinski',icM)}
+    ${botao('Como chegar','Rua General Papa Rio, 690 · Centro',icP)}
+  </div>
+  <div style="position:relative;margin-top:auto;padding-top:18px;text-align:center;font-family:Oswald;font-weight:500;font-size:7.5px;letter-spacing:.24em;text-transform:uppercase;color:rgba(245,239,230,.45);line-height:2">
+    Almoço seg a sáb 11h15–13h30<br>Noite seg a sex 19h15–22h30
+  </div>
+</div>`;
+
+document.getElementById('g-aplic').innerHTML = [
+  card({html:cartaoFrente,  w:380,h:211, bg:'', titulo:'Cartão de visita · frente', arquivo:'skopinski-cartao-frente', alvo:1064, transp:false}),
+  card({html:cartaoVerso,   w:380,h:211, bg:'', titulo:'Cartão de visita · verso', arquivo:'skopinski-cartao-verso', alvo:1064, transp:false}),
+  card({html:timbrado,      w:360,h:509, bg:'', titulo:'Timbrado A4 · 300 dpi', arquivo:'skopinski-timbrado-a4', alvo:2480, transp:false}),
+  card({html:cartaoDigital, w:320,h:569, bg:'', titulo:'Cartão digital', arquivo:'skopinski-cartao-digital', alvo:1080, transp:false}),
+].join('');
+
+/* ---- 7. REDES: destaques + molduras ---- */
+const ICONES = {
+  almoco:`<circle cx="50" cy="50" r="20"/><circle cx="50" cy="50" r="12"/><path d="M22 33v18M22 33v-9M18 24v9M26 24v9"/><path d="M78 33c0-6-3-9-3-9s-3 3-3 9 6 6 6 0zM75 33v18"/>`,
+  marmita:`<path d="M28 42h44l-4 30H32z"/><path d="M24 34h52v8H24z"/><path d="M42 26c0-4 4-4 4-8M54 26c0-4 4-4 4-8"/>`,
+  lanche:`<path d="M24 44c0-11 12-18 26-18s26 7 26 18z"/><path d="M24 54h52"/><path d="M26 62h48c0 7-6 12-13 12H39c-7 0-13-5-13-12z"/><path d="M38 36h.5M50 33h.5M62 37h.5"/>`,
+  delivery:`<circle cx="30" cy="66" r="9"/><circle cx="72" cy="66" r="9"/><path d="M39 66h24"/><path d="M30 66l9-22h13"/><path d="M52 44l10 22"/><path d="M55 33h10l4 12"/>`,
+  casa:`<path d="M22 50 50 26l28 24"/><path d="M30 47v27h40V47"/><path d="M50 74V58h0"/><path d="M42 22c0-4 3-6 3-9M58 22c0-4 3-6 3-9"/>`,
+};
+function destaque(chave, size){
+  return `<div style="width:${size}px;height:${size}px;background:#331C15;display:grid;place-items:center;position:relative">
+    <svg width="${size*.62}" height="${size*.62}" viewBox="0 0 100 100" fill="none" stroke="#EE8A24" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">${ICONES[chave]}</svg>
+    <svg style="position:absolute;inset:0" width="${size}" height="${size}" viewBox="0 0 100 100" fill="none">
+      <circle cx="50" cy="50" r="45" stroke="rgba(238,138,36,.35)" stroke-width=".7" stroke-dasharray=".6 3" stroke-linecap="round"/>
+    </svg>
+  </div>`;
+}
+
+const molduraFeed = `
+<div style="width:360px;height:450px;position:relative">
+  <svg style="position:absolute;inset:0" width="360" height="450" fill="none">
+    <rect x="11" y="11" width="338" height="428" stroke="#EE8A24" stroke-width="2.2"/>
+    <path d="M11 11h26M11 11v26M349 11h-26M349 11v26" stroke="#F5EFE6" stroke-width="4.5"/>
+    <path d="M11 439h26M11 439v-26M349 439h-26M349 439v-26" stroke="#F5EFE6" stroke-width="4.5"/>
+  </svg>
+  <div style="position:absolute;left:11px;right:11px;bottom:11px;height:92px;background:#331C15;display:flex;flex-direction:column;justify-content:center;gap:9px;padding:0 20px">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+      ${lockup(V.principal,24)}
+      <div style="font-family:Caveat;font-size:18px;color:#F5A94E;white-space:nowrap">Senta que tem comida boa.</div>
+    </div>
+    <div style="height:1px;background:rgba(238,138,36,.35)"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;font-family:Oswald;font-weight:600;font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:rgba(245,239,230,.8)">
+      <span>(51) 99702-2651</span><span style="color:#EE8A24">@restaurante_skopinski</span>
+    </div>
+  </div>
+</div>`;
+
+const molduraStory = `
+<div style="width:320px;height:569px;position:relative">
+  <div style="position:absolute;left:0;right:0;top:0;height:96px;background:linear-gradient(#331C15 55%,rgba(51,28,21,0));display:flex;align-items:flex-start;gap:11px;padding:22px 20px 0">
+    ${lockup(V.principal,21)}
+  </div>
+  <svg style="position:absolute;inset:0" width="320" height="569" fill="none">
+    <rect x="13" y="13" width="294" height="543" stroke="rgba(238,138,36,.75)" stroke-width="1.6" stroke-dasharray="4 7" stroke-linecap="round"/>
+  </svg>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:132px;background:linear-gradient(rgba(51,28,21,0),#331C15 42%);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:24px;gap:9px">
+    <div style="font-family:Caveat;font-size:21px;color:#F5A94E">Senta que tem comida boa.</div>
+    <div style="background:#EE8A24;border-radius:999px;padding:10px 20px;display:flex;align-items:center;gap:8px">
+      ${icW}
+      <span style="font-family:Oswald;font-weight:700;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#331C15">Peça no (51) 99702-2651</span>
+    </div>
+  </div>
+</div>`;
+
+const NOMES = [['almoco','Almoço'],['marmita','Marmitas'],['lanche','Lanches'],['delivery','Delivery'],['casa','A Casa']];
+document.getElementById('g-redes').innerHTML =
+  NOMES.map(n=>card({html:destaque(n[0],230), w:230,h:230, bg:'', titulo:'Destaque · '+n[1], arquivo:'skopinski-destaque-'+n[0], alvo:1080, transp:false})).join('')
+  + card({html:molduraFeed,  w:360,h:450, bg:'bg-xadrez', titulo:'Moldura feed · 4:5', arquivo:'skopinski-moldura-feed', alvo:1080, transp:true})
+  + card({html:molduraStory, w:320,h:569, bg:'bg-xadrez', titulo:'Moldura story · 9:16', arquivo:'skopinski-moldura-story', alvo:1080, transp:true});
+
+/* ================= ajuste de escala na tela ================= */
+function ajustar(){
+  document.querySelectorAll('.fit').forEach(f=>{
+    const w = +f.dataset.w, h = +f.dataset.h;
+    const disp = f.clientWidth;
+    const k = Math.min(1, disp / w);
+    const palco = f.querySelector('.palco');
+    palco.style.transform = `scale(${k})`;
+    f.style.height = (h * k) + 'px';
+    f.style.justifyContent = k < 1 ? 'flex-start' : 'center';
+  });
+}
+window.addEventListener('resize', ajustar);
+document.fonts.ready.then(ajustar);
+setTimeout(ajustar, 60); ajustar();
+
+/* ================= exportação ================= */
+const toast = document.getElementById('toast');
+function aviso(t){ toast.textContent = t; toast.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(()=>toast.classList.remove('on'), 2100); }
+
+async function renderizar(node){
+  const clone = node.cloneNode(true);
+  clone.style.transform = 'none';
+  const holder = document.createElement('div');
+  holder.style.cssText = 'position:fixed;left:-99999px;top:0;z-index:-1';
+  holder.appendChild(clone);
+  document.body.appendChild(holder);
+  const w = node.offsetWidth;
+  const escala = (+node.dataset.alvo) / w;
+  const canvas = await html2canvas(clone, {
+    backgroundColor: node.dataset.transp === '1' ? null : '#ffffff',
+    scale: escala, logging:false, useCORS:true
+  });
+  holder.remove();
+  return canvas;
+}
+
+document.addEventListener('click', async e=>{
+  const b = e.target.closest('.dl'); if(!b) return;
+  const node = document.getElementById(b.dataset.for);
+  b.disabled = true; b.style.opacity = '.5';
+  try{
+    const canvas = await renderizar(node);
+    const a = document.createElement('a');
+    a.download = node.dataset.file + '.png';
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+    aviso('Baixado · ' + node.dataset.file);
+  }catch(err){ aviso('Não deu para gerar. Tente de novo.'); console.error(err); }
+  b.disabled = false; b.style.opacity = '1';
+});
+
+document.getElementById('btnzip').addEventListener('click', async ()=>{
+  const btn = document.getElementById('btnzip'), st = document.getElementById('zipstatus');
+  const nodes = [...document.querySelectorAll('.palco[data-file]')];
+  btn.disabled = true;
+  try{
+    const zip = new JSZip();
+    for(let i=0;i<nodes.length;i++){
+      st.textContent = `Gerando ${i+1} de ${nodes.length} — ${nodes[i].dataset.file}`;
+      const canvas = await renderizar(nodes[i]);
+      const b64 = canvas.toDataURL('image/png').split(',')[1];
+      zip.file(nodes[i].dataset.file + '.png', b64, {base64:true});
+      await new Promise(r=>setTimeout(r,20));
+    }
+    st.textContent = 'Fechando o pacote…';
+    const blob = await zip.generateAsync({type:'blob'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'kit-identidade-visual-skopinski.zip';
+    a.click();
+    st.textContent = `Pronto — ${nodes.length} arquivos no zip.`;
+    aviso('Kit completo baixado');
+  }catch(err){ st.textContent = 'Deu problema no pacote. Baixe as peças uma a uma.'; console.error(err); }
+  btn.disabled = false;
+});
+</script>
+</body>
+</html>

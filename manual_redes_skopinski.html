@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skopinski — Manual de Design para Redes Sociais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --laranja:#EE8A24;--laranja-claro:#F6A94E;
+    --marrom:#331C15;--marrom-med:#4A281B;
+    --vermelho:#BE2A2A;
+    --creme:#F5EFE6;--creme-esc:#EAE0D0;
+    --carvao:#2A2320;--branco:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-family:'Inter',sans-serif;color:var(--carvao);background:#3a3a3a;line-height:1.6}
+
+  .page{position:relative;width:210mm;min-height:297mm;margin:0 auto 10mm;background:var(--creme);overflow:hidden;box-shadow:0 6px 40px rgba(0,0,0,.45);padding:20mm 18mm 18mm}
+  .page.dark{background:var(--marrom);color:var(--creme)}
+  .page.wood{background:radial-gradient(120% 90% at 20% 0%, #4a281b 0%, #331c15 55%, #251009 100%);color:var(--creme)}
+  .page.orange{background:var(--laranja);color:var(--marrom)}
+  .page.cream-deep{background:var(--creme-esc)}
+
+  .foot{position:absolute;left:18mm;right:18mm;bottom:11mm;display:flex;justify-content:space-between;align-items:center;font-family:'Oswald',sans-serif;font-size:8pt;letter-spacing:.14em;text-transform:uppercase;color:rgba(42,35,32,.5);border-top:1px solid rgba(42,35,32,.18);padding-top:5px}
+  .dark .foot,.wood .foot{color:rgba(245,239,230,.45);border-top-color:rgba(245,239,230,.18)}
+  .orange .foot{color:rgba(51,28,21,.55);border-top-color:rgba(51,28,21,.25)}
+  .foot .n{font-weight:600}
+
+  .kicker{font-family:'Oswald',sans-serif;font-weight:600;font-size:9.5pt;letter-spacing:.28em;text-transform:uppercase;color:var(--laranja);display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .kicker::before{content:"";width:24px;height:2px;background:var(--laranja);display:inline-block}
+  .dark .kicker,.wood .kicker{color:var(--laranja-claro)}
+  .orange .kicker{color:var(--marrom)}.orange .kicker::before{background:var(--marrom)}
+
+  h1.display{font-family:'Anton',sans-serif;text-transform:uppercase;line-height:.94;letter-spacing:.005em;font-size:50pt;color:var(--marrom)}
+  .dark h1.display,.wood h1.display{color:var(--creme)}
+  h2.sec{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:28pt;line-height:1;letter-spacing:.01em;color:var(--marrom);margin-bottom:4px}
+  .dark h2.sec,.wood h2.sec{color:var(--creme)}
+  h3{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:12.5pt;color:var(--vermelho);margin:18px 0 6px}
+  .dark h3,.wood h3{color:var(--laranja)}
+  p{font-size:10.2pt;margin-bottom:10px;max-width:64ch}
+  p.lead{font-size:12.5pt;line-height:1.5;max-width:58ch}
+  strong{font-weight:700;color:var(--marrom)}
+  .dark strong,.wood strong{color:var(--branco)}
+  .accent{font-family:'Caveat',cursive;color:var(--laranja);font-size:19pt;line-height:1}
+  em{font-style:italic;color:var(--vermelho);font-weight:500}
+  .dark em,.wood em{color:var(--laranja-claro)}
+  .big-quote{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:24pt;line-height:1.02;color:var(--laranja);margin:6px 0 4px;max-width:22ch}
+
+  .secnum{font-family:'Anton',sans-serif;font-size:14pt;color:var(--laranja);border:2px solid var(--laranja);width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .sechead{display:flex;align-items:center;gap:14px;margin-bottom:4px}
+
+  .rule{height:2px;background:var(--laranja);width:100%;margin:14px 0}
+  .rule.sub{background:rgba(42,35,32,.15);height:1px}
+  .dark .rule.sub,.wood .rule.sub{background:rgba(245,239,230,.2)}
+  /* filete tracejado — assinatura da marca */
+  .filete{height:0;border-top:2px dashed var(--laranja);width:100%;margin:14px 0;opacity:.9}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+
+  .card{background:var(--branco);border-radius:10px;padding:15px 17px;border:1px solid rgba(42,35,32,.08)}
+  .card h4{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:10.5pt;color:var(--marrom);margin-bottom:3px}
+  .card p{font-size:9pt;margin-bottom:0;color:var(--carvao)}
+  .card .tag{font-family:'Oswald',sans-serif;font-size:7.5pt;letter-spacing:.2em;text-transform:uppercase;color:var(--laranja);font-weight:600;display:block;margin-bottom:6px}
+  .dark .card,.wood .card{background:rgba(245,239,230,.06);border-color:rgba(245,239,230,.14)}
+  .dark .card h4,.wood .card h4{color:var(--laranja)}
+  .dark .card p,.wood .card p{color:rgba(245,239,230,.82)}
+
+  ul.clean{list-style:none;margin:5px 0 10px}
+  ul.clean li{font-size:9.6pt;padding:4px 0 4px 20px;position:relative;border-bottom:1px solid rgba(42,35,32,.08);max-width:62ch}
+  ul.clean li::before{content:"";position:absolute;left:0;top:11px;width:7px;height:7px;background:var(--laranja);border-radius:50%}
+  .dark ul.clean li,.wood ul.clean li{border-bottom-color:rgba(245,239,230,.14)}
+
+  .pill{display:inline-block;font-family:'Oswald',sans-serif;font-weight:500;font-size:8pt;letter-spacing:.14em;text-transform:uppercase;padding:3px 11px;border-radius:100px;border:1.5px solid var(--laranja);color:var(--laranja);margin:0 5px 7px 0}
+
+  .note{background:rgba(238,138,36,.1);border-left:3px solid var(--laranja);padding:11px 15px;border-radius:0 8px 8px 0;font-size:9.4pt;margin:13px 0;max-width:66ch}
+  .note b{color:var(--vermelho)}
+  .dark .note,.wood .note{background:rgba(238,138,36,.14)}
+
+  /* "quando X use Y" callout */
+  .rule-xy{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+  .xy{display:flex;gap:10px;align-items:stretch;background:var(--branco);border:1px solid rgba(42,35,32,.1);border-radius:10px;overflow:hidden}
+  .xy .x{background:var(--marrom);color:var(--creme);padding:9px 11px;font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.03em;font-size:8.5pt;display:flex;align-items:center;width:42%;flex:0 0 auto;line-height:1.25}
+  .xy .y{padding:9px 11px;font-size:8.8pt;display:flex;align-items:center;line-height:1.3}
+  .xy .y b{color:var(--laranja)}
+
+  table.t{width:100%;border-collapse:collapse;margin-top:8px}
+  table.t th{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.09em;font-size:8pt;text-align:left;padding:7px 9px;color:var(--marrom);border-bottom:2px solid var(--marrom)}
+  table.t td{font-size:9pt;padding:7px 9px;vertical-align:top;border-bottom:1px solid rgba(42,35,32,.1)}
+  table.t td.k{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;font-size:8.5pt;color:var(--vermelho);white-space:nowrap;letter-spacing:.03em}
+
+  /* DO / DONT */
+  .dd{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+  .dd .box{border-radius:10px;padding:14px 16px}
+  .dd .ok{background:rgba(47,125,50,.08);border:1px solid rgba(47,125,50,.3)}
+  .dd .bad{background:rgba(190,42,42,.07);border:1px solid rgba(190,42,42,.3)}
+  .dd .box .t{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:10pt;margin-bottom:8px}
+  .dd .ok .t{color:#2f7d32}.dd .bad .t{color:var(--vermelho)}
+  .dd ul{list-style:none}
+  .dd li{font-size:8.8pt;padding:3.5px 0 3.5px 17px;position:relative;line-height:1.4}
+  .dd .ok li::before{content:"✓";position:absolute;left:0;color:#2f7d32;font-weight:700}
+  .dd .bad li::before{content:"✕";position:absolute;left:0;color:var(--vermelho);font-weight:700}
+
+  /* ---------- POST MOCKUPS ---------- */
+  .frame{position:relative;border-radius:7px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+  .r45{aspect-ratio:4/5}.r916{aspect-ratio:9/16}.r11{aspect-ratio:1/1}
+  .mock-wood{background:radial-gradient(115% 85% at 32% 16%,#7a4326 0%,#3e2013 52%,#1e0d07 100%)}
+  .mock-cream{background:linear-gradient(180deg,#faf6ef,#efe6d6)}
+  .mock-red{background:radial-gradient(120% 100% at 30% 10%,#d13636,#a81f1f 70%,#8a1818)}
+  .mock-orange{background:radial-gradient(120% 100% at 30% 10%,#f19a3c,#e07d18)}
+  /* prato / food glow */
+  .plate{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:74%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 42% 34%,#c9782a 0%,#9a521d 42%,#5c2f13 74%,#38200f 100%);box-shadow:0 12px 34px rgba(0,0,0,.55),inset 0 4px 14px rgba(255,210,150,.25)}
+  .plate::after{content:"";position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle at 45% 40%,rgba(255,190,120,.35),rgba(0,0,0,0) 60%)}
+  .glow{position:absolute;left:50%;bottom:-10%;transform:translateX(-50%);width:120%;height:55%;background:radial-gradient(ellipse at center,rgba(238,138,36,.4),rgba(0,0,0,0) 68%)}
+  /* carimbo (seal watermark) */
+  .carimbo{position:absolute;width:20%;opacity:.9;z-index:3}
+  .carimbo.br{right:5%;bottom:6%}.carimbo.wm{right:5%;bottom:6%;opacity:.32;width:26%}
+  /* faixa */
+  .faixa{position:absolute;left:0;right:0;bottom:0;background:var(--marrom);color:var(--creme);padding:5% 6%;display:flex;justify-content:space-between;align-items:center;z-index:4}
+  .faixa.orange{background:var(--laranja);color:var(--marrom)}
+  .faixa .fx-t{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;font-size:6.2pt;letter-spacing:.08em;line-height:1.2}
+  /* etiqueta */
+  .etiqueta{position:absolute;background:var(--creme);border-radius:5px;padding:5% 6%;box-shadow:0 6px 16px rgba(0,0,0,.4);z-index:3}
+  /* mock text */
+  .m-title{font-family:'Anton',sans-serif;text-transform:uppercase;line-height:.92;color:var(--creme);position:absolute;z-index:3}
+  .m-title.dark{color:var(--marrom)}
+  .m-kick{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.16em;position:absolute;z-index:3}
+  .m-accent{font-family:'Caveat',cursive;position:absolute;z-index:3;line-height:1}
+  .m-cta{position:absolute;background:var(--laranja);color:var(--marrom);font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.05em;border-radius:100px;z-index:4;display:flex;align-items:center;justify-content:center}
+  .mocklabel{font-family:'Oswald',sans-serif;font-size:7.5pt;letter-spacing:.12em;text-transform:uppercase;color:var(--carvao);text-align:center;margin-top:6px;opacity:.75}
+  .dark .mocklabel,.wood .mocklabel{color:rgba(245,239,230,.7)}
+
+  /* safe zone */
+  .safe .zone{position:absolute;left:0;right:0;background:rgba(190,42,42,.28);z-index:2;display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-size:6.5pt;letter-spacing:.1em;text-transform:uppercase;color:#fff}
+  .safe .safebox{position:absolute;left:8%;right:8%;border:1.5px dashed rgba(238,138,36,.9);z-index:2;border-radius:4px}
+
+  /* grid overlay */
+  .gridover{position:relative;background:var(--marrom);border-radius:7px;aspect-ratio:4/5;overflow:hidden}
+  .gridover .col{position:absolute;top:0;bottom:0;background:rgba(238,138,36,.13);border-left:1px solid rgba(238,138,36,.5);border-right:1px solid rgba(238,138,36,.5)}
+  .gridover .marg{position:absolute;inset:8%;border:1.5px dashed rgba(245,239,230,.55);border-radius:3px}
+  .gridover .base{position:absolute;left:0;right:0;height:1px;background:rgba(245,239,230,.14)}
+
+  /* feed 3x3 */
+  .feed{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:100%}
+  .feed .frame{border-radius:3px;box-shadow:none}
+
+  /* highlight covers */
+  .dest{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+  .dest .h{width:78px;text-align:center}
+  .dest .circ{width:78px;height:78px;border-radius:50%;background:var(--marrom);border:2px solid var(--laranja);display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+  .dest .lab{font-family:'Oswald',sans-serif;font-size:7.5pt;letter-spacing:.14em;text-transform:uppercase;color:var(--carvao)}
+  .cream-deep .dest .lab{color:var(--carvao)}
+
+  @media print{body{background:none}.page{margin:0;box-shadow:none;break-after:page}.page:last-child{break-after:auto}}
+  @page{size:A4;margin:0}
+</style>
+</head>
+<body>
+
+<!-- ====== SVG SYMBOLS (selo reutilizável) ====== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="seal" viewBox="0 0 400 400">
+    <circle cx="200" cy="200" r="197" fill="#4A281B"/>
+    <circle cx="200" cy="200" r="188" fill="#331C15"/>
+    <circle cx="200" cy="200" r="170" fill="none" stroke="#EE8A24" stroke-width="3" stroke-dasharray="1.5 7" stroke-linecap="round"/>
+    <g transform="translate(200,134)" fill="#EE8A24">
+      <g transform="rotate(-20)"><ellipse cx="0" cy="-38" rx="14" ry="19"/><rect x="-4.5" y="-22" width="9" height="64" rx="4.5"/></g>
+      <g transform="rotate(20)"><rect x="-12" y="-56" width="4.5" height="24" rx="2.2"/><rect x="-4" y="-59" width="4.5" height="27" rx="2.2"/><rect x="4" y="-56" width="4.5" height="24" rx="2.2"/><path d="M -13 -34 Q 0 -26 9 -34 L 7 -18 Q 0 -13 -6 -18 Z"/><rect x="-2.5" y="-20" width="8" height="62" rx="4"/></g>
+    </g>
+    <text x="200" y="252" text-anchor="middle" fill="#F5EFE6" font-family="Anton, sans-serif" font-size="58" letter-spacing="1">SKOPINSKI</text>
+    <text x="200" y="290" text-anchor="middle" fill="#EE8A24" font-family="Oswald, sans-serif" font-weight="600" font-size="14" letter-spacing="4.5">RESTAURANTE E LANCHERIA</text>
+  </symbol>
+  <symbol id="mark" viewBox="0 0 400 400">
+    <circle cx="200" cy="200" r="196" fill="#331C15"/>
+    <circle cx="200" cy="200" r="176" fill="none" stroke="#EE8A24" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>
+    <g transform="translate(200,150)" fill="#EE8A24">
+      <g transform="rotate(-20)"><ellipse cx="0" cy="-30" rx="16" ry="22"/><rect x="-5" y="-12" width="10" height="62" rx="5"/></g>
+      <g transform="rotate(20)"><rect x="-13" y="-46" width="5" height="26" rx="2.5"/><rect x="-4" y="-49" width="5" height="29" rx="2.5"/><rect x="5" y="-46" width="5" height="26" rx="2.5"/><rect x="-3" y="-10" width="8" height="60" rx="4"/></g>
+    </g>
+    <text x="200" y="278" text-anchor="middle" fill="#F5EFE6" font-family="Anton, sans-serif" font-size="66">SKOPINSKI</text>
+  </symbol>
+  <symbol id="wmark" viewBox="0 0 400 400">
+    <circle cx="200" cy="200" r="196" fill="none" stroke="#EE8A24" stroke-width="6"/>
+    <circle cx="200" cy="200" r="176" fill="none" stroke="#EE8A24" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+    <g transform="translate(200,150)" fill="#EE8A24">
+      <g transform="rotate(-20)"><ellipse cx="0" cy="-30" rx="16" ry="22"/><rect x="-5" y="-12" width="10" height="62" rx="5"/></g>
+      <g transform="rotate(20)"><rect x="-13" y="-46" width="5" height="26" rx="2.5"/><rect x="-4" y="-49" width="5" height="29" rx="2.5"/><rect x="5" y="-46" width="5" height="26" rx="2.5"/><rect x="-3" y="-10" width="8" height="60" rx="4"/></g>
+    </g>
+    <text x="200" y="278" text-anchor="middle" fill="#EE8A24" font-family="Anton, sans-serif" font-size="66">SKOPINSKI</text>
+  </symbol>
+  <symbol id="ico" viewBox="0 0 200 200">
+    <g transform="translate(100,110)" fill="#EE8A24">
+      <g transform="rotate(-20)"><ellipse cx="0" cy="-46" rx="20" ry="27"/><rect x="-6.5" y="-24" width="13" height="80" rx="6.5"/></g>
+      <g transform="rotate(20)"><rect x="-17" y="-66" width="6.5" height="34" rx="3.2"/><rect x="-5.5" y="-70" width="6.5" height="38" rx="3.2"/><rect x="6" y="-66" width="6.5" height="34" rx="3.2"/><rect x="-4" y="-20" width="10" height="76" rx="5"/></g>
+    </g>
+  </symbol>
+</svg>
+
+<!-- ============ CAPA ============ -->
+<section class="page wood" style="display:flex;flex-direction:column;justify-content:space-between;padding:24mm 20mm 20mm">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start">
+    <div class="kicker">Playbook de conteúdo · v1</div>
+    <div style="font-family:'Oswald',sans-serif;font-size:8pt;letter-spacing:.2em;text-transform:uppercase;color:rgba(245,239,230,.55);text-align:right">Instagram<br>Feed · Reels · Stories · Ads</div>
+  </div>
+
+  <div style="margin:auto 0">
+    <svg width="120" height="120" viewBox="0 0 400 400" style="margin-bottom:26px"><use href="#seal"/></svg>
+    <div class="kicker" style="color:var(--laranja-claro)">Skopinski · Restaurante e Lancheria</div>
+    <h1 class="display" style="font-size:62pt">Manual de<br>design para<br>redes sociais</h1>
+    <div class="filete" style="max-width:360px;margin:22px 0"></div>
+    <p style="color:rgba(245,239,230,.82);font-size:12pt;max-width:46ch">O sistema para transformar a identidade da marca em conteúdo diário — reconhecível, apetitoso e à prova de descaracterização. Da estratégia ao post publicado.</p>
+    <p style="font-family:'Caveat',cursive;color:var(--laranja-claro);font-size:24pt;margin-top:14px">Senta que tem comida boa.</p>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;font-family:'Oswald',sans-serif;font-size:8pt;letter-spacing:.18em;text-transform:uppercase;color:rgba(245,239,230,.55)">
+    <span>Documento operacional · uso da equipe de conteúdo</span>
+    <span>Encruzilhada do Sul · RS</span>
+  </div>
+</section>
+
+<!-- ============ COMO USAR ============ -->
+<section class="page dark">
+  <div class="kicker">Antes de começar</div>
+  <h1 class="display" style="font-size:34pt;margin-bottom:8px">Como usar<br>este manual</h1>
+  <p style="color:rgba(245,239,230,.85);max-width:66ch">O Manual de Marca diz <strong>quem</strong> a Skopinski é. Este aqui diz <strong>como ela posta</strong>. É um documento de produção: feito para ficar aberto ao lado do editor enquanto alguém monta um post, grava um Reels ou sobe um Story. Não é teoria — é receita.</p>
+  <p style="color:rgba(245,239,230,.85);max-width:66ch">A lógica é sempre a mesma, em duas perguntas: <em>qual o formato?</em> (feed, carrossel, reels, stories, anúncio) e <em>qual o objetivo?</em> (promover, vender, ensinar, mostrar autoridade, institucional). O cruzamento dos dois define o template. O resto do manual é o mapa desse cruzamento.</p>
+
+  <div class="note" style="background:rgba(238,138,36,.14);max-width:66ch">
+    <b>A regra que vale mais que todas.</b> Um feed é reconhecido de longe, sem ler. Antes de publicar, faça o teste do polegar: passando rápido, dá pra saber que é a Skopinski <b>só pela cor e pela luz</b> — o laranja quente sobre o marrom da madeira? Se sim, pode subir.
+  </div>
+
+  <div class="grid3" style="margin-top:14px">
+    <div class="card"><span class="tag">Parte 1</span><h4>Fundamentos</h4><p>Grid, cor, tipo, foto, elementos. O idioma visual — vale para todo formato.</p></div>
+    <div class="card"><span class="tag">Parte 2</span><h4>Templates</h4><p>O que é fixo (marca) e o que varia (frescor). A anatomia do post.</p></div>
+    <div class="card"><span class="tag">Parte 3</span><h4>Por formato</h4><p>Feed, carrossel, reels, capas, stories, destaques, anúncios.</p></div>
+    <div class="card"><span class="tag">Parte 4</span><h4>Por objetivo</h4><p>Promo, venda, institucional, educativo, autoridade — "quando for X, use Y".</p></div>
+    <div class="card"><span class="tag">Parte 5</span><h4>Movimento</h4><p>Como as coisas entram e saem em Reels e Stories.</p></div>
+    <div class="card"><span class="tag">Parte 6</span><h4>Faça / Não faça</h4><p>O checklist final. A régua antes de apertar publicar.</p></div>
+  </div>
+  <div class="foot"><span>Skopinski · Redes Sociais</span><span>Como usar</span><span class="n">02</span></div>
+</section>
+
+<!-- ============ DIVISOR PARTE 1 ============ -->
+<section class="page orange" style="display:flex;flex-direction:column;justify-content:center">
+  <div class="kicker">Parte 1</div>
+  <h1 class="display" style="font-size:56pt;color:var(--marrom)">Os<br>fundamentos</h1>
+  <div class="rule" style="background:var(--marrom);width:120px;margin:18px 0"></div>
+  <p style="color:var(--marrom);font-size:12pt;max-width:46ch;font-weight:500">O idioma visual da marca nas redes: grade, cor, tipografia, foto e elementos. Domine estas páginas e qualquer formato vira execução. Ignore-as e nenhum template salva a peça.</p>
+  <div class="foot"><span>Skopinski · Redes Sociais</span><span>Fundamentos</span><span class="n">03</span></div>
+</section>
+
+<!-- ============ 1.1 O SISTEMA NUM RELANCE ============ -->
+<section class="page">
+  <div class="sechead"><div class="secnum">1.1</div><div><div class="kicker" style="margin-bottom:2px">Fundamentos</div><h2 class="sec">O sistema num relance</h2></div></div>
+  <div class="filete"></div>
+  <p class="lead">Cinco peças-assinatura fazem 90% do trabalho de reconhecimento. Elas são a "cara" da Skopinski nas redes. Decore os nomes — o manual inteiro fala nelas.</p>
+  <div class="grid3" style="margin-top:12px">
+    <div class="card"><span class="tag">Device 01</span><h4>Os dois modos</h4><p><strong>Madeira</strong> (fundo escuro, foto de comida) e <strong>Creme</strong> (fundo claro, texto). Toda peça é um ou outro — nunca um terceiro fundo.</p></div>
+    <div class="card"><span class="tag">Device 02</span><h4>O Carimbo</h4><p>O selo, sempre presente — canto inferior direito. Marca-d'água laranja sobre foto; selo cheio sobre cor. É a assinatura.</p></div>
+    <div class="card"><span class="tag">Device 03</span><h4>A Faixa</h4><p>Barra de rodapé em marrom ou laranja que carrega o serviço: horário, "hoje tem", @ e telefone. O rodapé de marca.</p></div>
+    <div class="card"><span class="tag">Device 04</span><h4>A Etiqueta</h4><p>Cartão creme de cantos arredondados — como um papel fixado na madeira. Leva preço, item de cardápio, passo de receita.</p></div>
+    <div class="card"><span class="tag">Device 05</span><h4>O Filete tracejado</h4><p>O anel pontilhado do selo, esticado em linha. Divisor e moldura. Um detalhe pequeno que ninguém mais tem.</p></div>
+    <div class="card" style="background:var(--marrom);border:none"><span class="tag" style="color:var(--laranja-claro)">A soma</span><h4 style="color:var(--laranja)">= reconhecimento</h4><p style="color:rgba(245,239,230,.85)">Modo + Carimbo + Faixa + Etiqueta + Filete, sempre na mesma gramática. É o que faz o feed "ser Skopinski" antes de qualquer texto.</p></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px;align-items:end">
+    <div><div class="frame r45 mock-wood"><div class="glow"></div><div class="plate"></div><svg class="carimbo wm" viewBox="0 0 400 400"><use href="#wmark"/></svg><div class="faixa"><span class="fx-t">Almoço · 11h30</span><span class="fx-t" style="color:var(--laranja-claro)">@skopinski</span></div></div><div class="mocklabel">Modo Madeira</div></div>
+    <div><div class="frame r45 mock-cream"><div class="etiqueta" style="left:9%;right:9%;top:14%;text-align:center"><div style="font-family:'Anton';text-transform:uppercase;color:var(--marrom);font-size:15pt;line-height:1">Prato feito</div><div style="font-family:'Inter';font-weight:700;color:var(--vermelho);font-size:13pt;margin-top:3px">R$ 28</div></div><div class="filete" style="position:absolute;left:14%;right:14%;top:50%;margin:0"></div><svg class="carimbo br" viewBox="0 0 400 400" style="width:22%"><use href="#mark"/></svg></div><div class="mocklabel">Modo Creme</div></div>
+    <div><div class="frame r45 mock-red"><div class="m-kick" style="top:12%;left:8%;color:#fff;font-size:6.5pt">Delivery</div><div class="m-title" style="top:20%;left:8%;right:8%;font-size:17pt;color:#fff">Sexta é dia de X-tudo</div><div class="m-cta" style="left:8%;bottom:20%;padding:4% 7%;font-size:7pt">Peça agora</div><svg class="carimbo br" viewBox="0 0 400 400" style="width:20%"><use href="#wmark"/></svg></div><div class="mocklabel">Promo (10%)</div></div>
+    <div><div class="frame r45 mock-wood"><div class="glow"></div><div class="plate" style="width:64%;top:38%"></div><div class="m-accent" style="top:12%;left:8%;color:var(--laranja-claro);font-size:16pt">direto da chapa</div><div class="faixa orange"><span class="fx-t">Senta que tem comida boa</span></div><svg class="carimbo wm" viewBox="0 0 400 400"><use href="#wmark"/></svg></div><div class="mocklabel">Institucional</div></div>
+  </div>
+  <div class="foot"><span>Skopinski · Redes Sociais</span><span>1.1 O sistema num relance</span><span class="n">04</span></div>
+</section>
+
+<!-- ============ 1.2 GRID / MARGENS / RESPIROS ============ -->
+<section class="page cream-deep">
+  <div class="sechead"><div class="secnum">1.2</div><div><div class="kicker" style="margin-bottom:2px">Fundamentos</div><h2 class="sec">Grid, margens e respiros</h2></div></div>
+  <div class="filete"></div>
+  <div style="display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:start">
+    <div>
+      <div class="gridover">
+        <div class="col" style="left:8%;width:11.7%"></div>
+        <div class="col" style="left:31.3%;width:11.7%"></div>
+        <div class="col" style="left:54.6%;width:11.7%"></div>
+        <div class="col" style="left:77.9%;width:11.7%;right:8%"></div>
+        <div class="marg"></div>
+        <div class="base" style="top:20%"></div><div class="base" style="top:40%"></div><div class="base" style="top:60%"></div><div class="base" style="top:80%"></div>
+        <svg class="carimbo br" viewBox="0 0 400 400" style="width:20%"><use href="#mark"/></svg>
+      </div>
+      <div class="mocklabel">Grade de 6 colunas · margem 8% · base 8px</div>
+    </div>
+    <div>
+      <p>Grade é o que separa "caseiro com capricho" de "bagunça". Tudo se alinha — sempre.</p>
+      <h3 style="color:var(--marrom)">Números que valem para todo formato</h3>
+      <ul class="clean">
+        <li><strong>Margem de segurança:</strong> 8% de respiro em todos os lados. Nada de texto ou logo vivo encosta na borda. Em 1080px, isso é ~86px.</li>
+        <li><strong>Grade de 6 colunas</strong> com calha de 4%. Título ocupa a largura toda; etiquetas e blocos encaixam em 2, 3 ou 6 colunas.</li>
+        <li><strong>Base 8px.</strong> Todo espaçamento é múltiplo de 8 (8, 16, 24, 32…). É o metrônomo que dá ritmo e alinhamento.</li>
+        <li><strong>Respiro é fartura.</strong> Menos elementos, mais ar. Um post da Skopinski respira — não é panfleto lotado.</li>
+      </ul>
+      <div class="note"><b>Zona intocável do carimbo:</b> reserve o canto inferior direito (um quadrado de ~22% da largura) só para o selo. Nada invade esse canto — é o lugar fixo da assinatura.</div>
+    </div>
+  </div>
+  <div class="note" style="margin-top:6px"><b>Regra do respiro tipográfico:</b> entrelinha nunca menor que 1,0 no título condensado e ~1,4 no corpo. Título colado sufoca; título com ar tem apetite.</div>
+  <div class="foot"><span>Skopinski · Redes Sociais</span><span>1.2 Grid &amp; margens</span><span class="n">05</span></div>
+</section>
+
+<!-- ============ 1.3 FORMATOS E PROPORÇÕES ============ -->
+<section class="page">
+  <div class="sechead"><div class="secnum">1.3</div><div><div class="kicker" style="margin-bottom:2px">Fundamentos</div><h2 class="sec">Formatos, tamanhos e proporções</h2></div></div>
+  <div class="filete"></div>
+  <table class="t">
+    <tr><th style="width:20%">Peça</th><th>Proporção</th><th>Pixels</th><th>Zona de segurança</th></tr>
+    <tr><td class="k">Feed (padrão)</td><td>4:5 vertical</td><td>1080 × 1350</td><td>Ocupa mais tela no feed. É o formato-mãe.</td></tr>
+    <tr><td class="k">Feed (alternativo)</td><td>1:1 quadrado</td><td>1080 × 1080</td><td>Só quando o 4:5 cortar a foto. Evitar como padrão.</td></tr>
+    <tr><td class="k">Carrossel</td><td>4:5 vertical</td><td>1080 × 1350</td><td>Todas as lâminas na MESMA proporção.</td></tr>
+    <tr><td class="k">Reels / Stories</td><td>9:16 vertical</td><td>1080 × 1920</td><td>Texto no miolo central. Topo ~250px e base ~420px têm UI.</td></tr>
+    <tr><td class="k">Capa de Reels</td><td>9:16 (+ recorte 4:5)</td><td>1080 × 1920</td><td>Título dentro do recorte central de feed (1080×1350).</td></tr>
+    <tr><td class="k">Destaque (ícone)</td><td>1:1 dentro de círculo</td><td>1080 × 1080</td><td>Arte no círculo central de ~640px. Resto é cortado.</td></tr>
+    <tr><td class="k">Anúncio</td><td>4:5 e 9:16</td><td>1080 × 1350 / 1920</td><td>&lt; 20% de texto na arte. CTA claro. Preço legível.</td></tr>
+  </table>
+  <div class="grid2" style="margin-top:16px;align-items:start">
+    <div>
+      <h3>A capa que sobrevive ao recorte</h3>
+      <p style="font-size:9.6pt">A capa de Reels aparece <strong>duas vezes</strong>: inteira (9:16) na aba de Reels, e cortada (4:5) na grade do feed. Se o título estiver embaixo, o feed decapita. <strong>Regra:</strong> título e selo vivem no miolo central — a faixa 4:5 que o feed mostra. É o que mantém a grade limpa.</p>
+    </div>
+    <div>
+      <div class="frame r916 safe mock-wood" style="max-width:150px;margin:0 auto">
+        <div class="zone" style="top:0;height:13%">UI topo</div>
+        <div class="zone" style="bottom:0;height:22%">UI base · legenda · ações</div>
+        <div class="safebox" style="top:15%;bottom:24%"></div>
+        <div class="m-kick" style="top:30%;left:12%;color:var(--laranja-claro);font-size:6pt">Miolo seguro</div>
+        <div class="m-title" style="top:38%;left:12%;right:12%;font-size:14pt">Aqui vai o título</div>
+        <svg class="carimbo" viewBox="0 0 400 400" style="width:22%;left:12%;bottom:28%"><use href="#wmark"/></svg>
+      </div>
+      <div class="mocklabel">9:16 · zonas de UI (vermelho) e miolo seguro (tracejado)</div>
+    </div>
+  </div>
+  <div class="foot"><span>Skopinski · Redes Sociais</span><span>1.3 Formatos</span><span class="n">06</span></div>
+</section>
+
+<!-- ============ 1.4 HIERARQUIA + TIPOGRAFIA ============ -->
+<section class="page cream-deep">
+  <div class="sechead"><div class="secnum">1.4</div><div><div class="kicker" style="margin-bottom:2px">Fundamentos</div><h2 class="sec">Hierarquia &amp; tipografia aplicada</h2></div></div>
+  <div class="filete"></div>
+  <p>Três fontes, três papéis — nunca uma quarta. <strong>Anton/Oswald</strong> grita o título; <strong>Inter</strong> informa; <strong>Caveat</strong> dá o toque de mão, uma vez só. Num post, a leitura tem que acontecer em três saltos: gancho → prato → ação.</p>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <h3 style="color:var(--marrom)">A escada de leitura do post</h3>
+      <div style="background:#fff;border-radius:10px;padding:14px 16px;border:1px solid rgba(42,35,32,.08)">
+        <div style="font-family:'Oswald';font-weight:600;text-transform:uppercase;letter-spacing:.16em;font-size:7.5pt;color:var(--laranja)">1 · Rótulo / categoria</div>
+        <div style="font-family:'Anton';text-transform:uppercase;color:var(--marrom);font-size:26pt;line-height:.92;margin:2px 0 4px">Almoço de hoje</div>
+        <div style="font-family:'Inter';font-size:10pt;color:var(--carvao)">Costela que desmancha, arroz, feijão mexido e salada.</div>
+        <div style="font-family:'Inter';font-weight:700;color:var(--vermelho);font-size:12pt;margin-top:4px">R$ 32 · servido até 14h</div>
+        <div style="font-family:'Caveat';color:var(--laranja);font-size:18pt;margin-top:2px">chega que tá quentinho</div>
+      </div>
+      <div class="mocklabel" style="text-align:left">Rótulo → título → descrição → preço/serviço → acento</div>
+    </div>
+    <div>
+      <h3 style="color:var(--marrom)">Tamanhos de referência (base 1080px)</h3>
+      <ul class="clean">
+        <li><strong>Título display:</strong> 90–150px. Um por peça. Se não couber em 2–3 linhas, o texto é longo demais.</li>
+        <li><strong>Subtítulo/rótulo:</strong> 30–40px, caixa-alta, espaçado.</li>
+        <li><strong>Corpo:</strong> 34–44px. Abaixo disso, ninguém lê no celular.</li>
+        <li><strong>Preço:</strong> peso 700, cor vermelho ou marrom — nunca discreto.</li>
+        <li><strong>Legenda de serviço:</strong> 26–30px, Inter, alta espaçada.</li>
+        <li><strong>Acento manuscrito:</strong> 1× por peça, nunca em preço ou dado.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><b>Regra de contraste tipográfico:</b> título condensado + corpo neutro é o par. Nunca dois condensados brigando, nunca informação em manuscrito. Se a peça tem duas fontes "gritando", uma está sobrando.</div>
+  <div class="foot"><span>Skopinski · Redes Sociais</span><span>1.4 Hierarquia &amp; tipografia</span><span class="n">07</span></div>
+</section>
+
+<!-- ============ 1.5 COR, FUNDOS, TEXTURAS ============ -->
+<section class="page">
+  <div class="sechead"><div class="secnum">1.5</div><div><div class="kicker" style="margin-bottom:2px">Fundamentos</div><h2 class="sec">Cor, fundos e texturas</h2></div></div>
+  <div class="filete"></div>
+  <div style="display:flex;gap:8px;margin-bottom:12px">
+    <div style="flex:1;height:56px;border-radius:8px;background:#EE8A24;display:flex;align-items:center;justify-content:center;font-family:'Oswald';font-weight:600;font-size:8.5pt;color:#331C15">LARANJA · a marca</div>
+    <div style="flex:1;height:56px;border-radius:8px;background:#331C15;display:flex;align-items:center;justify-content:center;font-family:'Oswald';font-weight:600;font-size:8.5pt;color:#F5EFE6">MARROM · a base escura</div>
+    <div style="flex:1;height:56px;border-radius:8px;background:#F5EFE6;border:1px solid rgba(0,0,0,.1);display:flex;align-items:center;justify-content:center;font-family:'Oswald';font-weight:600;font-size:8.5pt;color:#331C15">CREME · a base clara</div>
+    <div style="flex:.6;height:56px;border-radius:8px;background:#BE2A2A;display:flex;align-items:center;justify-content:center;font-family:'Oswald';font-weight:600;font-size:8.5pt;color:#fff">VERMELHO</div>
+  </div>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <h3>A regra 60·30·10 aplicada ao feed</h3>
+      <p style="font-size:9.6pt">Não é por post — é pelo <strong>feed inteiro</strong>. Olhando a grade de 9: a maioria é <strong>madeira/creme</strong> (60), o <strong>laranja</strong> costura tudo e aparece em todos (30), o <strong>vermelho</strong> pontua só as ofertas (10). Se metade do feed é vermelho, a marca virou "só promoção".</p>
+      <h3>Fundos — só dois</h3>
+      <ul class="clean">
+        <li><strong>Madeira:</strong> foto de comida em fundo escuro/quente. O padrão.</li>
+        <li><strong>Creme:</strong> fundo claro para texto, cardápio, educativo.</li>
+        <li><strong>Vermelho/Laranja sólido:</strong> só para promo e chamada — não é "fundo", é destaque.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Texturas — sutis, quentes, de casa</h3>
+      <p style="font-size:9.6pt">Textura dá alma sem sujar. Use com peso baixo:</p>
+      <ul class="clean">
+        <li><strong>Madeira do balcão</strong> como pano de fundo real (foto), não filtro falso.</li>
+        <li><strong>Papel/kraft</strong> leve na etiqueta creme — remete a marmita e embrulho.</li>
+        <li><strong>Grão quente</strong> discreto sobre fundos sólidos, para não ficar "digital chapado".</li>
+        <li><strong>Nunca</strong> texturas frias: mármore cinza, degradê neon, geométrico tech.</li>
+      </ul>
+      <div class="note" style="margin-top:8px"><b>Contraste manda:</b> texto sobre laranja é sempre marrom ou carvão — nunca branco. Sobre foto escura, texto creme com leve sombra/gradiente para colar.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Skopinski · Redes Sociais</span><span>1.5 Cor, fundos, texturas</span><span class="n">08</span></div>
+</section>
+
+<!-- ============ 1.6 FOTOGRAFIA + TRATAMENTO ============ -->
+<section class="page dark">
+  <div class="sechead"><div class="secnum">1.6</div><div><div class="kicker" style="margin-bottom:2px">Fundamentos</div><h2 class="sec">Fotografia &amp; tratamento</h2></div></div>
+  <div class="filete"></div>
+  <p style="color:rgba(245,239,230,.85);max-width:66ch">A foto é o maior ativo da marca — nas redes, é 70% do trabalho. Uma foto boa não precisa de enfeite; uma foto ruim nenhum template salva. <strong>Prioridade nº 1 da equipe: comida bem fotografada.</strong></p>
+  <div class="grid3" style="margin-top:8px;align-items:start">
+    <div>
+      <h3>Enquadramento</h3>
+      <ul class="clean">
+        <li>Close macro: textura, brilho, o queijo puxando.</li>
+        <li>45°, o ângulo de quem vai comer.</li>
+        <li>Recorte generoso — a comida sai do quadro.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Luz &amp; fundo</h3>
+      <ul class="clean">
+        <li>Luz quente lateral, sombra suave, hora dourada.</li>
+        <li>Fundo escuro/madeira. Selo laranja desfocado ao fundo.</li>
+        <li>Comida real do dia — nunca prato de estúdio irreal.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Tratamento</h3>
+      <ul class="clean">
+        <li>Temperatura pro âmbar. Nunca esfriar.</li>
+        <li>Contraste médio-alto, "moody". Comida iluminada.</li>
+        <li>Saturar o apetite (dourado, vermelho da carne), sem plástico.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="dd" style="margin-top:14px">
+    <div class="box ok"><div class="t">Buscar</div><ul><li>Vapor, gordura boa, farinha caindo, mão servindo, o prato chegando à mesa.</li><li>Espaço negativo escuro em cima ou de um lado — é ali que o título entra.</li></ul></div>
+    <div class="box bad"><div class="t">Matar</div><ul><li>Flash frontal, luz de teto azulada, fundo branco clínico.</li><li>Clip-art, foto de banco de imagem, prato genérico que não é o da casa.</li></ul></div>
+  </div>
+  <div class="note" style="background:rgba(238,138,36,.14)"><b>Dica de produção:</b> ao fotografar, já deixe um canto escuro "vazio" no quadro. Esse vazio é o berço do título — evita ter que tampar a comida com caixa de texto depois.</div>
+  <div class="foot"><span>Skopinski · Redes Sociais</span><span>1.6 Fotografia</span><span class="n">09</span></div>
+</section>
+
+<!-- ============ 1.7 ELEMENTOS, ÍCONES, FORMAS, CONTRASTE ============ -->
+<section class="page cream-deep">
+  <div class="sechead"><div class="secnum">1.7</div><div><div class="kicker" style="margin-bottom:2px">Fundamentos</div><h2 class="sec">Elementos, ícones, formas e contraste</h2></div></div>
+  <div class="filete"></div>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <h3 style="color:var(--marrom)">Elementos gráficos</h3>
+      <ul class="clean">
+        <li><strong>Carimbo</strong> (selo) — assinatura fixa, canto inferior direito.</li>
+        <li><strong>Filete tracejado</strong> — divisor e moldura, vindo do anel do selo.</li>
+        <li><strong>Etiqueta creme</strong> — cartão de preço/passo, cantos 8–16px.</li>
+        <li><strong>Faixa</strong> — rodapé de serviço em marrom/laranja.</li>
+        <li><strong>Blocos de cor</strong> — para aviso/promo, no lugar do clip-art.</li>
+      </ul>
+      <h3 style="color:var(--marrom)">Formas</h3>
+      <p style="font-size:9.4pt">O <strong>círculo</strong> manda — vem do selo. Botões e etiquetas com cantos suaves (8–16px), nunca quinas duras. Sem estrelas, explosões "super oferta", balões de quadrinho. Se precisar de moldura, é o filete tracejado.</p>
+    </div>
+    <div>
+      <h3 style="color:var(--marrom)">Ícones — a família do selo</h3>
+      <div style="display:flex;gap:10px;margin:4px 0 10px">
+        <svg viewBox="0 0 100 100" width="46" height="46" style="background:#331C15;border-radius:50%;padding:8px"><g stroke="#EE8A24" stroke-width="6" fill="none" stroke-linecap="round"><circle cx="50" cy="50" r="30"/><path d="M50 32 V50 L62 58"/></g></svg>
+        <svg viewBox="0 0 100 100" width="46" height="46" style="background:#331C15;border-radius:50%;padding:8px"><g stroke="#EE8A24" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M50 24 C34 24 26 36 26 48 C26 66 50 78 50 78 C50 78 74 66 74 48 C74 36 66 24 50 40 Z"/></g></svg>
+        <svg viewBox="0 0 100 100" width="46" height="46" style="background:#331C15;border-radius:50%;padding:8px"><g stroke="#EE8A24" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M30 30 h40 v34 a8 8 0 0 1 -8 8 h-24 a8 8 0 0 1 -8 -8 Z"/><path d="M40 30 v-8 h20 v8"/></g></svg>
+        <svg viewBox="0 0 100 100" width="46" height="46" style="background:#331C15;border-radius:50%;padding:8px"><use href="#ico"/></svg>
+      </div>
+      <ul class="clean">
+        <li><strong>Traço único</strong>, mesmo peso, sempre laranja sobre marrom.</li>
+        <li>Cantos arredondados — a mesma pegada do ícone garfo-e-colher.</li>
+        <li>Um por ideia: relógio (horário), coração (favorito), sacola (delivery), garfo-colher (marca).</li>
+        <li><strong>Nunca</strong> misturar com emoji 3D ou ícone colorido de pacote pronto.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><b>Contraste — o teste do print pequeno:</b> reduza a peça ao tamanho de uma miniatura. Se o título some ou o preço não lê, o contraste falhou. Texto claro sobre foto escura; texto marrom sobre creme/laranja; nunca cor média sobre cor média.</div>
+  <div class="foot"><span>Skopinski · Redes Sociais</span><span>1.7 Elementos &amp; contraste</span><span class="n">10</span></div>
+</section>
+
+<!-- ============ DIVISOR PARTE 2 ============ -->
+<section class="page wood" style="display:flex;flex-direction:column;justify-content:center">
+  <div class="kicker">Parte 2</div>
+  <h1 class="display" style="font-size:52pt">A lógica dos<br>templates</h1>
+  <div class="filete" style="width:120px;margin:18px 0"></div>
+  <p style="color:rgba(245,239,230,.85);font-size:12pt;max-width:48ch">O que fica <strong>fixo</strong> constrói a marca. O que pode <strong>variar</strong> mantém o feed vivo. Esta é a fronteira entre as duas coisas — a parte que impede o feed de virar tanto "sempre igual" quanto "cada post de um dono".</p>
+  <div class="foot"><span>Skopinski · Redes Sociais</span><span>Templates</span><span class="n">11</span></div>
+</section>
+
+<!-- ============ 2.1 FIXO VS VARIÁVEL ============ -->
+<section class="page">
+  <div class="sechead"><div class="secnum">2.1</div><div><div class="kicker" style="margin-bottom:2px">Templates</div><h2 class="sec">O que é fixo, o que varia</h2></div></div>
+  <div class="filete"></div>
+  <p class="lead">Reconhecimento vem da <strong>repetição</strong> de poucos elementos. Frescor vem da <strong>variação</strong> de tudo o resto. Erre pra um lado, o feed cansa; erre pro outro, some a marca.</p>
+  <div class="grid2" style="margin-top:12px;align-items:start">
+    <div style="background:var(--marrom);border-radius:12px;padding:18px 20px;color:var(--creme)">
+      <div style="font-family:'Oswald';font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--laranja);font-size:11pt;margin-bottom:8px">🔒 Fixo — a marca</div>
+      <ul class="clean">
+        <li>O <strong>carimbo</strong> no canto inferior direito, sempre.</li>
+        <li>Os <strong>dois modos</strong> (madeira / creme) — nunca um terceiro fundo.</li>
+        <li>O <strong>par tipográfico</strong>: Anton título + Inter texto + Caveat 1×.</li>
+        <li>Os <strong>papéis de cor</strong>: laranja = marca, vermelho = promo (10%).</li>
+        <li><strong>Margem 8%</strong>, grade de 6, base 8px.</li>
+        <li>O estilo da <strong>faixa</strong> e da <strong>etiqueta</strong>.</li>
+        <li>O <strong>tratamento</strong> quente da foto.</li>
+      </ul>
+    </div>
+    <div style="background:#fff;border-radius:12px;padding:18px 20px;border:1px solid rgba(42,35,32,.1)">
+      <div style="font-family:'Oswald';font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--vermelho);font-size:11pt;margin-bottom:8px">🔄 Variável — o frescor</div>
+      <ul class="clean">
+        <li>A <strong>foto</strong> (óbvio) e o <strong>enquadramento</strong>.</li>
+        <li>Qual <strong>modo</strong> — alterne madeira/creme para dar ritmo à grade.</li>
+        <li>A <strong>posição</strong> do título (topo, meio, base).</li>
+        <li>Ter ou não <strong>etiqueta</strong>; ter ou não faixa.</li>
+        <li>Laranja <strong>ou</strong> vermelho como cor de ênfase da vez.</li>
+        <li>O <strong>texto</strong>, o mote, o acento manuscrito.</li>
+        <li>Full-bleed (foto sangrando) <strong>vs.</strong> foto emoldurada.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><b>A prova:</b> troque a foto e o texto de um template e ele continua Skopinski (fixo funcionando). Ponha dois posts lado a lado e eles não parecem xerox um do outro (variável funcionando). Os dois ao mesmo tempo = sistema saudável.</div>
+  <div class="foot"><span>Skopinski · Redes Sociais</span><span>2.1 Fixo vs variável</span><span class="n">12</span></div>
+</section>
+
+<!-- ============ 2.2 QUANDO X USE Y ============ -->
+<section class="page cream-deep">
+  <div class="sechead"><div class="secnum">2.2</div><div><div class="kicker" style="margin-bottom:2px">Templates</div><h2 class="sec">Quando for X, use Y</h2></div></div>
+  <div class="filete"></div>
+  <p>A tabela de decisão que resolve 90% das dúvidas na hora de montar. Leia da esquerda pra direita.</p>
+  <div class="rule-xy">
+    <div class="xy"><div class="x">Foto de comida incrível</div><div class="y"><b>Modo Madeira</b>, foto full-bleed, título no canto escuro, carimbo marca-d'água.</div></div>
+    <div class="xy"><div class="x">Cardápio / lista de preços</div><div class="y"><b>Modo Creme</b> + etiquetas, título condensado, filete separando itens.</div></div>
+    <div class="xy"><div class="x">Oferta / delivery / urgência</div><div class="y"><b>Vermelho</b> em bloco ou faixa, preço grande, CTA laranja "peça agora".</div></div>
+    <div class="xy"><div class="x">Bastidor / equipe / a casa</div><div class="y"><b>Madeira</b>, foto de gente, acento <b>Caveat</b>, pouco ou nenhum vermelho.</div></div>
+    <div class="xy"><div class="x">Dica / passo a passo</div><div class="y"><b>Carrossel creme</b>, etiquetas numeradas, ícone de linha, filete.</div></div>
+    <div class="xy"><div class="x">"Hoje tem" do dia</div><div class="y">Template fixo <b>madeira</b> + faixa laranja, só troca foto e nome do prato.</div></div>
+    <div class="xy"><div class="x">Frase de marca / convite</div><div class="y">Fundo <b>madeira</b> ou laranja sólido, <b>Anton</b> gigante + Caveat, carimbo.</div></div>
+    <div class="xy"><div class="x">Prova / autoridade (ingrediente, tempo)</div><div class="y"><b>Close macro</b> madeira, texto curto, um número forte (ex.: "8h no fogo").</div></div>
+  </div>
+  <div class="note"><b>Na dúvida entre dois caminhos, escolha o mais quente e o mais simples.</b> A Skopinski nunca erra pra menos comida na tela e menos elemento na peça.</div>
+  <div class="foot"><span>Skopinski · Redes Sociais</span><span>2.2 Quando for X, use Y</span><span class="n">13</span></div>
+</section>
+
+<!-- ============ DIVISOR PARTE 3 ============ -->
+<section class="page orange" style="display:flex;flex-direction:column;justify-content:center">
+  <div class="kicker">Parte 3</div>
+  <h1 class="display" style="font-size:54pt;color:var(--marrom)">Sistema<br>por formato</h1>
+  <div class="rule" style="background:var(--marrom);width:120px;margin:18px 0"></div>
+  <p style="color:var(--marrom);font-size:12pt;max-width:46ch;font-weight:500">Cada superfície do Instagram tem sua regra. Mesma marca, comportamentos diferentes: feed, carrossel, reels, capas, stories, destaques e anúncios.</p>
+  <div class="foot"><span>Skopinski · Redes Sociais</span><span>Por formato</span><span class="n">14</span></div>
+</section>
+
+<!-- ============ 3.1 FEED ============ -->
+<section class="page">
+  <div class="sechead"><div class="secnum">3.1</div><div><div class="kicker" style="margin-bottom:2px">Formato</div><h2 class="sec">Feed — o ritmo da grade</h2></div></div>
+  <div class="filete"></div>
+  <div style="display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:start">
+    <div>
+      <div class="feed">
+        <div class="frame r45 mock-wood"><div class="plate" style="width:70%;top:44%"></div><svg class="carimbo wm" viewBox="0 0 400 400"><use href="#wmark"/></svg></div>
+        <div class="frame r45 mock-cream"><div class="etiqueta" style="left:14%;right:14%;top:32%;text-align:center;padding:8% 4%"><div style="font-family:'Anton';color:var(--marrom);font-size:8pt">CARDÁPIO</div></div></div>
+        <div class="frame r45 mock-wood"><div class="plate" style="width:66%;top:46%"></div><svg class="carimbo wm" viewBox="0 0 400 400"><use href="#wmark"/></svg></div>
+        <div class="frame r45 mock-wood"><div class="plate" style="width:72%;top:42%"></div><svg class="carimbo wm" viewBox="0 0 400 400"><use href="#wmark"/></svg></div>
+        <div class="frame r45 mock-red"><div class="m-title" style="top:34%;left:12%;right:12%;font-size:8pt;color:#fff;text-align:center">OFERTA</div></div>
+        <div class="frame r45 mock-wood"><div class="plate" style="width:68%;top:44%"></div><svg class="carimbo wm" viewBox="0 0 400 400"><use href="#wmark"/></svg></div>
+        <div class="frame r45 mock-cream"><div class="filete" style="position:absolute;left:16%;right:16%;top:40%;margin:0"></div><div class="m-accent" style="top:44%;left:0;right:0;text-align:center;color:var(--laranja);font-size:12pt">dica</div></div>
+        <div class="frame r45 mock-wood"><div class="plate" style="width:70%;top:43%"></div><svg class="carimbo wm" viewBox="0 0 400 400"><use href="#wmark"/></svg></div>
+        <div class="frame r45 mock-wood"><div class="plate" style="width:64%;top:46%"></div><svg class="carimbo wm" viewBox="0 0 400 400"><use href="#wmark"/></svg></div>
+      </div>
+      <div class="mocklabel">A grade de 9 · comida domina, creme respira, vermelho pontua</div>
+    </div>
+    <div>
+      <p>O feed é lido como <strong>conjunto</strong>, não post a post. Pensa sempre em blocos de 9 (três fileiras): é o que a pessoa vê ao abrir o perfil.</p>
+      <h3>O ritmo</h3>
+      <ul class="clean">
+        <li><strong>Comida domina.</strong> ~6 de cada 9 são fotos madeira. É o coração do perfil.</li>
+        <li><strong>Creme respira.</strong> 2 de 9 em modo claro (cardápio, dica) quebram o escuro e dão fôlego.</li>
+        <li><strong>Vermelho pontua.</strong> No máximo 1 de 9. Oferta é evento, não rotina.</li>
+        <li><strong>Diagonal, não fileira.</strong> Distribua os modos na diagonal — evita duas fotos iguais coladas.</li>
+      </ul>
+      <div class="note"><b>Planeje em grade, não em post.</b> Antes de subir, veja a miniatura ao lado das 8 anteriores. Se ficou "escuro demais" ou "vermelho demais", troque o modo do próximo.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Skopinski · Redes Sociais</span><span>3.1 Feed</span><span class="n">15</span></div>
+</section>
+
+<!-- ============ 3.2 CARROSSÉIS ============ -->
+<section class="page cream-deep">
+  <div class="sechead"><div class="secnum">3.2</div><div><div class="kicker" style="margin-bottom:2px">Formato</div><h2 class="sec">Carrosséis</h2></div></div>
+  <div class="filete"></div>
+  <p>Carrossel é história: <strong>capa que prende, miolo que entrega, fecho que chama pra ação</strong>. Três funções, uma só gramática do começo ao fim.</p>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:12px 0;max-width:440px">
+    <div><div class="frame r45 mock-wood"><div class="glow"></div><div class="plate" style="width:70%;top:38%"></div><div class="m-kick" style="top:8%;left:8%;color:var(--laranja-claro);font-size:5.5pt">Segredo da casa</div><div class="m-title" style="bottom:20%;left:8%;right:8%;font-size:14pt">A costela de 8 horas</div><svg class="carimbo br" viewBox="0 0 400 400" style="width:18%"><use href="#wmark"/></svg></div><div class="mocklabel">01 · Capa (gancho)</div></div>
+    <div><div class="frame r45 mock-cream"><div class="m-kick" style="top:9%;left:9%;color:var(--laranja);font-size:6pt">Passo 01</div><div class="filete" style="position:absolute;left:9%;right:9%;top:17%;margin:0"></div><div class="m-title dark" style="top:24%;left:9%;right:9%;font-size:12pt">Fogo baixo</div><div style="position:absolute;left:9%;right:9%;top:52%;font-family:'Inter';font-size:6pt;color:var(--carvao)">Tempo e paciência. O resto é consequência.</div><svg class="carimbo br" viewBox="0 0 400 400" style="width:16%"><use href="#mark"/></svg></div><div class="mocklabel">02 · Miolo (entrega)</div></div>
+    <div><div class="frame r45 mock-orange"><div class="m-title dark" style="top:22%;left:9%;right:9%;font-size:13pt">Prova hoje no almoço</div><div class="m-cta" style="left:9%;bottom:26%;padding:5% 8%;font-size:6.5pt;background:var(--marrom);color:var(--creme)">Ver cardápio</div><svg class="carimbo br" viewBox="0 0 400 400" style="width:18%"><use href="#mark"/></svg></div><div class="mocklabel">03 · Fecho (ação)</div></div>
+  </div>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <h3 style="color:var(--marrom)">Regras do carrossel</h3>
+      <ul class="clean">
+        <li><strong>Todas as lâminas em 4:5</strong> e no mesmo modo-base. Coerência é a alma aqui.</li>
+        <li><strong>Continuidade:</strong> o filete ou a faixa atravessa as lâminas no mesmo lugar — dá sensação de "mesmo objeto".</li>
+        <li><strong>Convite ao arraste:</strong> capa com seta sutil ou elemento cortado na borda direita.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="color:var(--marrom)">Tamanho ideal</h3>
+      <ul class="clean">
+        <li><strong>Educativo/receita:</strong> 5 a 7 lâminas.</li>
+        <li><strong>Cardápio da semana:</strong> capa + 5 dias + fecho.</li>
+        <li><strong>Nunca</strong> passar de ~8 — ninguém arrasta até o fim.</li>
+      </ul>
+      <div class="note" style="margin-top:8px"><b>Carimbo:</b> na capa e no fecho, sempre. No miolo, versão pequena — não compete com o conteúdo.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Skopinski · Redes Sociais</span><span>3.2 Carrosséis</span><span class="n">16</span></div>
+</section>
+
+<!-- ============ 3.3 REELS + CAPAS ============ -->
+<section class="page dark">
+  <div class="sechead"><div class="secnum">3.3</div><div><div class="kicker" style="margin-bottom:2px">Formato</div><h2 class="sec">Reels &amp; capas de Reels</h2></div></div>
+  <div class="filete"></div>
+  <div style="display:grid;grid-template-columns:130px 130px 1fr;gap:16px;align-items:start">
+    <div>
+      <div class="frame r916 mock-wood">
+        <div class="glow"></div><div class="plate" style="width:60%;top:34%"></div>
+        <div class="m-kick" style="top:16%;left:10%;color:var(--laranja-claro);font-size:5pt">Reels · hoje tem</div>
+        <div style="position:absolute;left:8%;right:8%;bottom:26%;background:rgba(42,35,32,.72);border-radius:6px;padding:5% 6%"><div style="font-family:'Inter';font-weight:800;color:#fff;font-size:8pt;line-height:1.15">"E se o almoço fosse assim?"</div></div>
+        <svg class="carimbo" viewBox="0 0 400 400" style="width:16%;right:8%;bottom:28%"><use href="#wmark"/></svg>
+      </div>
+      <div class="mocklabel">Reels · legenda no terço inferior</div>
+    </div>
+    <div>
+      <div class="frame r916 mock-wood">
+        <div class="glow"></div><div class="plate" style="width:64%;top:30%"></div>
+        <div class="m-kick" style="top:30%;left:10%;color:var(--laranja-claro);font-size:5pt">A costela de</div>
+        <div class="m-title" style="top:34%;left:10%;right:10%;font-size:15pt">8 horas<br>no fogo</div>
+        <svg class="carimbo" viewBox="0 0 400 400" style="width:20%;left:10%;bottom:34%"><use href="#wmark"/></svg>
+        <div style="position:absolute;left:8%;right:8%;top:15%;bottom:24%;border:1.5px dashed rgba(238,138,36,.6);border-radius:5px"></div>
+      </div>
+      <div class="mocklabel">Capa · título no recorte 4:5</div>
+    </div>
+    <div>
+      <h3>Reels</h3>
+      <ul class="clean">
+        <li><strong>1 segundo pra prender.</strong> Abre no herói: o corte, o vapor, o queijo puxando.</li>
+        <li><strong>Legenda sempre</strong> — Inter peso 800, alto contraste, no terço inferior acima da UI.</li>
+        <li>Faixa/carimbo discretos; o vídeo é o protagonista.</li>
+        <li>Trilha quente, ritmo de casa — nunca "beat de dropshipping".</li>
+      </ul>
+      <h3>Capas — o segredo do feed limpo</h3>
+      <ul class="clean">
+        <li>Título e selo <strong>dentro do recorte central 4:5</strong> (tracejado), pra sobreviverem à grade.</li>
+        <li><strong>Sistema de capa consistente:</strong> mesmo lugar de título, mesma faixa. É o que faz o feed de Reels parecer uma coleção, não uma colcha de retalhos.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note" style="background:rgba(238,138,36,.14)"><b>Quando for receita/bastidor →</b> capa com número forte ("8 horas", "3 ingredientes"). <b>Quando for prato do dia →</b> capa madeira só com o nome do prato e "hoje tem".</div>
+  <div class="foot"><span>Skopinski · Redes Sociais</span><span>3.3 Reels &amp; capas</span><span class="n">17</span></div>
+</section>
+
+<!-- ============ 3.4 STORIES ============ -->
+<section class="page">
+  <div class="sechead"><div class="secnum">3.4</div><div><div class="kicker" style="margin-bottom:2px">Formato</div><h2 class="sec">Stories</h2></div></div>
+  <div class="filete"></div>
+  <div style="display:grid;grid-template-columns:112px 112px 112px 1fr;gap:12px;align-items:start">
+    <div><div class="frame r916 mock-wood"><div class="glow"></div><div class="plate" style="width:66%;top:32%"></div><div class="faixa orange" style="padding:6% 7%"><span class="fx-t">Hoje tem · 11h30</span></div><svg class="carimbo" viewBox="0 0 400 400" style="width:18%;right:8%;top:6%"><use href="#wmark"/></svg></div><div class="mocklabel">Hoje tem</div></div>
+    <div><div class="frame r916 mock-cream"><div class="m-title dark" style="top:16%;left:9%;right:9%;font-size:12pt">Qual você pede?</div><div style="position:absolute;left:9%;right:9%;top:44%;background:#fff;border-radius:6px;padding:4% 5%;font-family:'Inter';font-weight:700;font-size:7pt;color:var(--marrom);box-shadow:0 4px 10px rgba(0,0,0,.15)">🍔 X-tudo</div><div style="position:absolute;left:9%;right:9%;top:58%;background:var(--laranja);border-radius:6px;padding:4% 5%;font-family:'Inter';font-weight:700;font-size:7pt;color:var(--marrom)">🍗 Galinhada</div><svg class="carimbo br" viewBox="0 0 400 400" style="width:16%"><use href="#mark"/></svg></div><div class="mocklabel">Enquete</div></div>
+    <div><div class="frame r916 mock-wood"><div class="plate" style="width:58%;top:36%"></div><div class="m-accent" style="top:14%;left:9%;color:var(--laranja-claro);font-size:13pt">bastidor</div><div style="position:absolute;left:9%;right:9%;bottom:20%;background:var(--marrom);border-radius:100px;padding:4% 6%;text-align:center;font-family:'Oswald';font-weight:600;text-transform:uppercase;font-size:6pt;letter-spacing:.1em;color:var(--creme)">↑ Peça pelo link</div></div><div class="mocklabel">Bastidor + link</div></div>
+    <div>
+      <p>Story é o <strong>tom mais solto</strong> da marca — mais rápido, mais humano, menos diagramado. Mas o carimbo e a cor continuam lá.</p>
+      <ul class="clean">
+        <li><strong>Um recado por story.</strong> Não empilhe.</li>
+        <li><strong>Modo Madeira</strong> para comida e bastidor; <strong>Creme</strong> para enquete e recado.</li>
+        <li>Use os stickers do Instagram (enquete, quiz, link) — mas mantenha o texto na fonte da marca quando for chamada principal.</li>
+        <li><strong>Salve o que presta em Destaques</strong> — story vira acervo.</li>
+      </ul>
+      <div class="note"><b>Quando for interação →</b> enquete/quiz em modo creme. <b>Quando for "abre o apetite agora" →</b> foto madeira + "hoje tem" + link de pedido.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Skopinski · Redes Sociais</span><span>3.4 Stories</span><span class="n">18</span></div>
+</section>
+
+<!-- ============ 3.5 DESTAQUES ============ -->
+<section class="page cream-deep">
+  <div class="sechead"><div class="secnum">3.5</div><div><div class="kicker" style="margin-bottom:2px">Formato</div><h2 class="sec">Capas de Destaques</h2></div></div>
+  <div class="filete"></div>
+  <p>Os Destaques são a <strong>vitrine fixa</strong> do perfil — a primeira coisa que se vê abaixo da bio. Um conjunto coerente vale mais que qualquer post. Padrão: <strong>ícone de linha laranja, centralizado, sobre círculo marrom</strong> — a família visual do selo.</p>
+  <div class="dest" style="justify-content:space-between;max-width:560px;margin:16px 0">
+    <div class="h"><div class="circ"><svg viewBox="0 0 100 100" width="40" height="40"><use href="#ico"/></svg></div><div class="lab">Cardápio</div></div>
+    <div class="h"><div class="circ"><svg viewBox="0 0 100 100" width="38" height="38"><g stroke="#EE8A24" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M28 34 h34 v30 a6 6 0 0 1 -6 6 h-22 a6 6 0 0 1 -6 -6 Z"/><path d="M38 34 v-6 h16 v6"/><path d="M66 40 h8 v14 h-8"/></g></svg></div><div class="lab">Delivery</div></div>
+    <div class="h"><div class="circ"><svg viewBox="0 0 100 100" width="38" height="38"><g stroke="#EE8A24" stroke-width="6" fill="none" stroke-linecap="round"><circle cx="50" cy="50" r="26"/><path d="M50 34 V50 L62 57"/></g></svg></div><div class="lab">Hoje tem</div></div>
+    <div class="h"><div class="circ"><svg viewBox="0 0 100 100" width="38" height="38"><g stroke="#EE8A24" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M26 52 L50 30 L74 52"/><path d="M32 48 v22 h36 v-22"/></g></svg></div><div class="lab">A Casa</div></div>
+    <div class="h"><div class="circ"><svg viewBox="0 0 100 100" width="36" height="36"><g stroke="#EE8A24" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M30 34 h40 v32 h-40 Z"/><path d="M30 40 L50 54 L70 40"/></g></svg></div><div class="lab">Contato</div></div>
+  </div>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <h3 style="color:var(--marrom)">Regras</h3>
+      <ul class="clean">
+        <li><strong>Mesmo estilo em todos</strong> — mesmo peso de traço, mesma cor, mesmo tamanho de ícone. Um destaque fora do padrão estraga o conjunto.</li>
+        <li>Arte dentro do <strong>círculo central</strong> (~640px de 1080). O resto é cortado.</li>
+        <li>Nomes curtos, em minúsculas, no tom da marca ("hoje tem", "a casa").</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="color:var(--marrom)">Conjunto recomendado</h3>
+      <ul class="clean">
+        <li><strong>Cardápio</strong> · <strong>Delivery</strong> · <strong>Hoje tem</strong> · <strong>A Casa</strong> · <strong>Contato</strong></li>
+        <li>Opcionais por sazonalidade: <strong>Novidades</strong>, <strong>Feedbacks</strong>.</li>
+      </ul>
+      <div class="note" style="margin-top:8px">Ordene por importância comercial, da esquerda pra direita — o primeiro é o mais clicado.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Skopinski · Redes Sociais</span><span>3.5 Destaques</span><span class="n">19</span></div>
+</section>
+
+<!-- ============ 3.6 ANÚNCIOS ============ -->
+<section class="page">
+  <div class="sechead"><div class="secnum">3.6</div><div><div class="kicker" style="margin-bottom:2px">Formato</div><h2 class="sec">Anúncios</h2></div></div>
+  <div class="filete"></div>
+  <div style="display:grid;grid-template-columns:140px 1fr;gap:22px;align-items:start">
+    <div>
+      <div class="frame r45 mock-wood">
+        <div class="glow"></div><div class="plate" style="width:66%;top:36%"></div>
+        <div class="m-title" style="top:9%;left:8%;right:8%;font-size:15pt">Almoço<br>que sustenta</div>
+        <div class="etiqueta" style="left:8%;bottom:24%;padding:4% 6%"><span style="font-family:'Inter';font-weight:800;color:var(--vermelho);font-size:11pt">R$ 24,90</span></div>
+        <div class="m-cta" style="right:8%;bottom:25%;padding:4% 6%;font-size:7pt">Peça agora</div>
+        <div class="faixa"><span class="fx-t">Entrega em Encruzilhada · 11h–14h</span></div>
+        <svg class="carimbo" viewBox="0 0 400 400" style="width:16%;right:8%;top:8%"><use href="#wmark"/></svg>
+      </div>
+      <div class="mocklabel">Anúncio 4:5 · preço + CTA + serviço</div>
+    </div>
+    <div>
+      <p>Anúncio é o mesmo sistema com <strong>trabalho a mais de clareza</strong>: quem vê está distraído e pagando pra ser interrompido. Nada de sutileza demais aqui.</p>
+      <h3>O que muda no pago</h3>
+      <ul class="clean">
+        <li><strong>Oferta explícita:</strong> preço, condição e prazo visíveis em 1 segundo.</li>
+        <li><strong>CTA em botão</strong> laranja — "peça agora", "ver cardápio", "chamar no zap".</li>
+        <li><strong>Serviço na faixa:</strong> cidade, horário, entrega. Remove atrito.</li>
+        <li><strong>Pouco texto na arte</strong> (&lt; 20%) — o resto vai no texto do anúncio.</li>
+        <li><strong>Versões 4:5 e 9:16</strong> do mesmo conceito (feed e stories/reels).</li>
+      </ul>
+      <div class="note"><b>Quando for conversão (delivery/pedido) →</b> vermelho + preço + CTA. <b>Quando for alcance/marca →</b> foto-herói madeira + frase + carimbo, sem preço. Não misture os dois objetivos na mesma peça.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Skopinski · Redes Sociais</span><span>3.6 Anúncios</span><span class="n">20</span></div>
+</section>
+
+<!-- ============ DIVISOR PARTE 4 ============ -->
+<section class="page wood" style="display:flex;flex-direction:column;justify-content:center">
+  <div class="kicker">Parte 4</div>
+  <h1 class="display" style="font-size:52pt">Sistema<br>por objetivo</h1>
+  <div class="filete" style="width:120px;margin:18px 0"></div>
+  <p style="color:rgba(245,239,230,.85);font-size:12pt;max-width:48ch">O formato é o "onde". O objetivo é o "pra quê". Cinco intenções de conteúdo, cada uma com sua receita visual — para o feed girar sem virar só vitrine de promoção nem só frase bonita.</p>
+  <div class="foot"><span>Skopinski · Redes Sociais</span><span>Por objetivo</span><span class="n">21</span></div>
+</section>
+
+<!-- ============ 4.1 PROMOCIONAL + VENDA ============ -->
+<section class="page">
+  <div class="sechead"><div class="secnum">4.1</div><div><div class="kicker" style="margin-bottom:2px">Objetivo</div><h2 class="sec">Promocional &amp; venda</h2></div></div>
+  <div class="filete"></div>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <div style="display:flex;gap:12px;align-items:flex-start">
+        <div class="frame r45 mock-red" style="width:96px;flex:0 0 auto"><div class="m-kick" style="top:10%;left:9%;color:#fff;font-size:5pt">Só sexta</div><div class="m-title" style="top:18%;left:9%;right:9%;font-size:11pt;color:#fff">Combo X-tudo + fritas</div><div class="etiqueta" style="left:9%;bottom:26%;padding:5% 7%"><span style="font-family:'Inter';font-weight:800;color:var(--vermelho);font-size:9pt">R$ 29</span></div><svg class="carimbo br" viewBox="0 0 400 400" style="width:18%"><use href="#wmark"/></svg></div>
+        <div>
+          <h3 style="margin-top:0">Promocional</h3>
+          <p style="font-size:9.2pt">Vender <em>agora</em>. Urgência com apetite.</p>
+          <ul class="clean">
+            <li><strong>Vermelho</strong> em bloco/faixa (o único momento em que ele lidera).</li>
+            <li><strong>Preço grande</strong> na etiqueta, peso 800.</li>
+            <li>Condição e prazo claros: "só hoje", "até sexta".</li>
+            <li>CTA laranja. Foto do combo real.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div style="display:flex;gap:12px;align-items:flex-start">
+        <div class="frame r45 mock-cream" style="width:96px;flex:0 0 auto"><div class="m-kick" style="top:8%;left:9%;color:var(--laranja);font-size:5pt">Cardápio</div><div class="filete" style="position:absolute;left:9%;right:9%;top:15%;margin:0"></div><div style="position:absolute;left:9%;right:9%;top:22%;font-family:'Oswald';font-weight:600;font-size:6pt;color:var(--marrom);text-transform:uppercase">Prato feito · R$28</div><div style="position:absolute;left:9%;right:9%;top:34%;font-family:'Oswald';font-weight:600;font-size:6pt;color:var(--marrom);text-transform:uppercase">Executivo · R$34</div><svg class="carimbo br" viewBox="0 0 400 400" style="width:16%"><use href="#mark"/></svg></div>
+        <div>
+          <h3 style="margin-top:0">Venda</h3>
+          <p style="font-size:9.2pt">Mostrar o que tem e como pedir. Sem grito.</p>
+          <ul class="clean">
+            <li><strong>Modo Creme</strong> + etiquetas; itens e preços legíveis.</li>
+            <li>Filete separando seções. Ícones de linha por categoria.</li>
+            <li>Faixa com o "como pedir": link, telefone, horário.</li>
+            <li>Laranja nos destaques — vermelho só no que está em oferta.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="note"><b>Diferença que importa:</b> promocional é <em>evento</em> (raro, vermelho, urgente); venda é <em>rotina</em> (cardápio sempre disponível, creme, calmo). Não deixe o feed inteiro parecer promoção — isso queima a marca e a margem.</div>
+  <div class="foot"><span>Skopinski · Redes Sociais</span><span>4.1 Promocional &amp; venda</span><span class="n">22</span></div>
+</section>
+
+<!-- ============ 4.2 INSTITUCIONAL + AUTORIDADE ============ -->
+<section class="page cream-deep">
+  <div class="sechead"><div class="secnum">4.2</div><div><div class="kicker" style="margin-bottom:2px">Objetivo</div><h2 class="sec">Institucional &amp; autoridade</h2></div></div>
+  <div class="filete"></div>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <div style="display:flex;gap:12px;align-items:flex-start">
+        <div class="frame r45 mock-wood" style="width:96px;flex:0 0 auto"><div class="glow"></div><div class="plate" style="width:60%;top:32%;background:radial-gradient(circle at 40% 35%,#8a5a3a,#4a2c1a)"></div><div class="m-accent" style="bottom:26%;left:9%;color:var(--laranja-claro);font-size:12pt">nossa gente</div><div class="faixa orange"><span class="fx-t">Desde sempre, comida de casa</span></div><svg class="carimbo br" viewBox="0 0 400 400" style="width:16%"><use href="#wmark"/></svg></div>
+        <div>
+          <h3 style="margin-top:0">Institucional</h3>
+          <p style="font-size:9.2pt">Marca, valores, equipe, a casa.</p>
+          <ul class="clean">
+            <li><strong>Madeira</strong>, foto de gente e do salão.</li>
+            <li>Acento <strong>Caveat</strong> — o toque humano.</li>
+            <li>Tom caloroso; pouco ou nenhum vermelho.</li>
+            <li>Frase de marca / história curta.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div style="display:flex;gap:12px;align-items:flex-start">
+        <div class="frame r45 mock-wood" style="width:96px;flex:0 0 auto"><div class="plate" style="width:80%;top:40%"></div><div class="m-title" style="top:10%;left:9%;right:9%;font-size:16pt">8h<br>no fogo</div><div style="position:absolute;left:9%;right:9%;bottom:22%;font-family:'Inter';font-weight:600;font-size:5.5pt;color:rgba(245,239,230,.9)">é por isso que desmancha</div><svg class="carimbo br" viewBox="0 0 400 400" style="width:16%"><use href="#wmark"/></svg></div>
+        <div>
+          <h3 style="margin-top:0">Autoridade</h3>
+          <p style="font-size:9.2pt">Provar que a comida é séria.</p>
+          <ul class="clean">
+            <li><strong>Close macro</strong>, textura no detalhe.</li>
+            <li>Um <strong>número forte</strong>: "8h no fogo", "3 ingredientes".</li>
+            <li>Bastidor real: ingrediente, preparo, tempo.</li>
+            <li>Texto curto — o prato fala mais alto.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="note"><b>Por que importam:</b> institucional e autoridade são o que fazem a marca ser <em>querida</em> e <em>confiável</em> — não só desejada quando tem oferta. Reserve espaço fixo pra eles no calendário (ex.: 1 de cada por semana).</div>
+  <div class="foot"><span>Skopinski · Redes Sociais</span><span>4.2 Institucional &amp; autoridade</span><span class="n">23</span></div>
+</section>
+
+<!-- ============ 4.3 EDUCATIVO ============ -->
+<section class="page">
+  <div class="sechead"><div class="secnum">4.3</div><div><div class="kicker" style="margin-bottom:2px">Objetivo</div><h2 class="sec">Educativo</h2></div></div>
+  <div class="filete"></div>
+  <div style="display:grid;grid-template-columns:1fr 130px;gap:22px;align-items:start">
+    <div>
+      <p>Ensinar é o conteúdo que <strong>mais salva e compartilha</strong> — e o que mais constrói autoridade sem parecer venda. Na Skopinski, é sempre útil e da casa: como escolher, como montar, o truque do preparo.</p>
+      <h3>Receita visual</h3>
+      <ul class="clean">
+        <li><strong>Formato:</strong> carrossel, quase sempre. Modo Creme (leitura longa pede fundo claro).</li>
+        <li><strong>Etiquetas numeradas</strong> (01, 02, 03…), uma ideia por lâmina.</li>
+        <li><strong>Filete tracejado</strong> separando título de conteúdo — o divisor da casa.</li>
+        <li><strong>Ícone de linha</strong> por passo. Um número ou palavra-chave em destaque.</li>
+        <li>Fecho com carimbo + convite: "vem provar na prática".</li>
+      </ul>
+      <div class="note"><b>Quando for educativo →</b> creme + etiquetas numeradas + filete. <b>Nunca</b> tente ensinar em modo madeira lotado de texto sobre a foto: cansa e não lê.</div>
+    </div>
+    <div>
+      <div class="frame r45 mock-cream">
+        <div class="m-kick" style="top:8%;left:10%;color:var(--laranja);font-size:6pt">Como escolher</div>
+        <div class="filete" style="position:absolute;left:10%;right:10%;top:16%;margin:0"></div>
+        <div style="position:absolute;left:10%;right:10%;top:24%">
+          <div style="font-family:'Anton';color:var(--marrom);font-size:11pt;line-height:1">01 · O pão</div>
+          <div style="font-family:'Inter';font-size:6.5pt;color:var(--carvao);margin-top:2px">Macio por fora, firme por dentro.</div>
+        </div>
+        <div style="position:absolute;left:10%;right:10%;top:52%">
+          <div style="font-family:'Anton';color:var(--marrom);font-size:11pt;line-height:1">02 · A carne</div>
+          <div style="font-family:'Inter';font-size:6.5pt;color:var(--carvao);margin-top:2px">Selada na chapa quente.</div>
+        </div>
+        <svg class="carimbo br" viewBox="0 0 400 400" style="width:16%"><use href="#mark"/></svg>
+      </div>
+      <div class="mocklabel">Lâmina educativa</div>
+    </div>
+  </div>
+  <div class="foot"><span>Skopinski · Redes Sociais</span><span>4.3 Educativo</span><span class="n">24</span></div>
+</section>
+
+<!-- ============ PARTE 5 MOVIMENTO ============ -->
+<section class="page dark">
+  <div class="sechead"><div class="secnum">5</div><div><div class="kicker" style="margin-bottom:2px">Parte 5</div><h2 class="sec">Movimento &amp; animação</h2></div></div>
+  <div class="filete"></div>
+  <p style="color:rgba(245,239,230,.85);max-width:66ch">Movimento na Skopinski é <strong>quente e apetitoso</strong>, nunca "tech". A referência é a cozinha: o vapor subindo, o queijo puxando, o molho caindo. A animação serve a comida — não o contrário.</p>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <h3>Como as coisas entram</h3>
+      <ul class="clean">
+        <li><strong>Título Anton:</strong> aparece firme, sobe 8–12px com fade rápido (0,3s). Sem girar, sem quicar.</li>
+        <li><strong>Acento Caveat:</strong> "desenha" da esquerda pra direita, como escrito à mão.</li>
+        <li><strong>Etiqueta:</strong> assenta com leve escala (95%→100%), como papel pousando.</li>
+        <li><strong>Carimbo:</strong> "carimba" no fim — escala rápida + micro-tremor + para. É a assinatura batendo.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Ritmo &amp; cortes</h3>
+      <ul class="clean">
+        <li><strong>Corte no tempo da comida:</strong> revela o herói (o corte, o vapor) e segura.</li>
+        <li><strong>Speed ramp</strong> no momento-clímax: a fatia, o puxão de queijo, o molho.</li>
+        <li>Transições simples: corte seco ou fade quente. <strong>Nunca</strong> glitch, zoom 3D, giro.</li>
+        <li>Trilha calorosa no ritmo; texto entra na batida, sem exagero.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note" style="background:rgba(238,138,36,.14)"><b>A regra do movimento:</b> se a animação chama mais atenção que o prato, ela está errada. O objetivo é dar <em>fome</em> — não impressionar com efeito.</div>
+  <div class="foot"><span>Skopinski · Redes Sociais</span><span>5 · Movimento</span><span class="n">25</span></div>
+</section>
+
+<!-- ============ PARTE 6 FAÇA / NÃO FAÇA ============ -->
+<section class="page cream-deep">
+  <div class="sechead"><div class="secnum">6</div><div><div class="kicker" style="margin-bottom:2px">Parte 6</div><h2 class="sec">Faça &amp; não faça</h2></div></div>
+  <div class="filete"></div>
+  <p>A régua antes de apertar publicar. Nada de óbvio aqui — só o que de fato descaracteriza a Skopinski.</p>
+  <div class="dd">
+    <div class="box ok">
+      <div class="t">Faça</div>
+      <ul>
+        <li>Deixe a <strong>comida ser a estrela</strong> — foto quente, em madeira, ocupando a tela.</li>
+        <li>Mantenha o <strong>carimbo no mesmo canto</strong>, sempre.</li>
+        <li>Alterne <strong>madeira e creme</strong> para dar ritmo à grade.</li>
+        <li>Use o <strong>laranja em toda peça</strong> — é o fio que costura o feed.</li>
+        <li>Escreva no <strong>tom da casa</strong>: "hoje tem", "chega", "senta".</li>
+        <li>Deixe <strong>respiro</strong> — menos elemento, mais apetite.</li>
+        <li>Planeje em <strong>blocos de 9</strong>, não post a post.</li>
+        <li>Guarde o <strong>vermelho para oferta de verdade</strong>.</li>
+      </ul>
+    </div>
+    <div class="box bad">
+      <div class="t">Não faça</div>
+      <ul>
+        <li><strong>Clip-art e banco de imagem</strong> (boia de praia, presente de Natal genérico). Mata a marca na hora.</li>
+        <li><strong>Feed vermelho</strong> — parece loja de promoção, não restaurante querido.</li>
+        <li><strong>Fundo branco frio</strong> ou luz azulada na comida.</li>
+        <li><strong>Quarta fonte</strong>, texto em manuscrito, dois títulos brigando.</li>
+        <li><strong>Estrelas de "super oferta"</strong>, balões, emoji 3D, selo de desconto genérico.</li>
+        <li><strong>Texto sobre laranja em branco</strong> (sempre marrom/carvão).</li>
+        <li><strong>Poluir o post</strong> com 5 informações — uma mensagem por peça.</li>
+        <li><strong>Mudar o logo</strong>: recolorir, distorcer, trocar a fonte do nome.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><b>O teste final, sempre:</b> cubra o @ e o nome. Ainda dá pra saber que é a Skopinski — só pela cor quente, pela foto e pelo carimbo? Se sim, publica. Se não, falta marca.</div>
+  <div class="foot"><span>Skopinski · Redes Sociais</span><span>6 · Faça &amp; não faça</span><span class="n">26</span></div>
+</section>
+
+<!-- ============ CONTRACAPA / CHECKLIST ============ -->
+<section class="page wood" style="display:flex;flex-direction:column;justify-content:center">
+  <div class="kicker" style="color:var(--laranja-claro)">Antes de publicar</div>
+  <h1 class="display" style="font-size:30pt;margin-bottom:10px">Checklist de 8 segundos</h1>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 30px;max-width:640px">
+    <div style="display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid rgba(245,239,230,.14)"><span style="font-family:'Anton';color:var(--laranja);font-size:12pt">1</span><span style="font-size:9.5pt;color:rgba(245,239,230,.9)">É modo <strong style="color:#fff">madeira</strong> ou <strong style="color:#fff">creme</strong> — não um terceiro fundo?</span></div>
+    <div style="display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid rgba(245,239,230,.14)"><span style="font-family:'Anton';color:var(--laranja);font-size:12pt">2</span><span style="font-size:9.5pt;color:rgba(245,239,230,.9)">O <strong style="color:#fff">carimbo</strong> está no canto certo?</span></div>
+    <div style="display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid rgba(245,239,230,.14)"><span style="font-family:'Anton';color:var(--laranja);font-size:12pt">3</span><span style="font-size:9.5pt;color:rgba(245,239,230,.9)">Aparece <strong style="color:#fff">laranja</strong> em algum lugar?</span></div>
+    <div style="display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid rgba(245,239,230,.14)"><span style="font-family:'Anton';color:var(--laranja);font-size:12pt">4</span><span style="font-size:9.5pt;color:rgba(245,239,230,.9)">Só <strong style="color:#fff">um título</strong> e no máximo 3 fontes?</span></div>
+    <div style="display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid rgba(245,239,230,.14)"><span style="font-family:'Anton';color:var(--laranja);font-size:12pt">5</span><span style="font-size:9.5pt;color:rgba(245,239,230,.9)">Uma <strong style="color:#fff">mensagem só</strong>, com respiro?</span></div>
+    <div style="display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid rgba(245,239,230,.14)"><span style="font-family:'Anton';color:var(--laranja);font-size:12pt">6</span><span style="font-size:9.5pt;color:rgba(245,239,230,.9)"><strong style="color:#fff">Contraste</strong> ok na miniatura (título e preço leem)?</span></div>
+    <div style="display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid rgba(245,239,230,.14)"><span style="font-family:'Anton';color:var(--laranja);font-size:12pt">7</span><span style="font-size:9.5pt;color:rgba(245,239,230,.9)">Combina com os <strong style="color:#fff">8 posts anteriores</strong> na grade?</span></div>
+    <div style="display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid rgba(245,239,230,.14)"><span style="font-family:'Anton';color:var(--laranja);font-size:12pt">8</span><span style="font-size:9.5pt;color:rgba(245,239,230,.9)">Passou no teste do <strong style="color:#fff">@ coberto</strong>?</span></div>
+  </div>
+  <div style="margin-top:30px;display:flex;align-items:center;gap:16px">
+    <svg width="70" height="70" viewBox="0 0 400 400"><use href="#mark"/></svg>
+    <div>
+      <p style="font-family:'Caveat',cursive;color:var(--laranja-claro);font-size:24pt;line-height:1;margin:0">Senta que tem comida boa.</p>
+      <div style="font-family:'Oswald';letter-spacing:.2em;text-transform:uppercase;font-size:8pt;color:rgba(245,239,230,.6);margin-top:6px">Manual de Design para Redes · v1 · Encruzilhada do Sul, RS</div>
+    </div>
+  </div>
+  <div class="foot"><span>Skopinski · Redes Sociais</span><span>Checklist</span><span class="n">27</span></div>
+</section>
+
+</body>
+</html>
